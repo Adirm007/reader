@@ -1,3 +1,11 @@
+# 2026.11.30.1 全量表情差分体系（36 套 × 47 表情）、精简表情提示词与 M3 基准立绘头像
+
+已正式发布 [v2026.11.30.1](https://github.com/Adirm007/reader/releases/tag/v2026.11.30.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `c48d759356a0d77168a6fb3bdf01280ff7e147a2`，分发提交 D 为 `6d01533afba5f402c55306f673bbf2bcc65b8a01`；固定正则附件 28,689 字节，SHA-256 为 `5acfdaa294d183143f1a5020cf34ab846f6332d44210587812132efc12753fe3`。
+
+实装 `<dream=序号>`（1–47 全人格通用）全链路表情差分体系：统一目录与正则（`source/expr-catalog.js`，`$1` 为序号、`$2` 为正文）覆盖脚本版、外链版、固定版与完整版；每封轻信与悬浮翻页各自显示对应表情头像，大厅立绘随最新楼层末信自动切换并在候选切换、删楼、切聊天时同步更新；新老前端共用按需清单加载器，优先读取 Cloudflare Pages（`https://reader-expr.pages.dev/`，已上线 36 套 × 47 表情共 3,384 张透明底立绘与三主题零底缝对齐头像），缺项或断网无缝回退基准图。世界书同步精简表情提示词（合并重复规则并改为升序「号+名」空格分隔表，缩减约 50% token），五套大姐姐形象恢复十八岁左右高挑丰满描述，全部 36 套形象描述与 72 张全新 M3 基准立绘/头像（`assets/ui/` 与 `ui/assets.json`）逐套对齐。世界书版本标记升至 `v2026.11.30.1`。
+
+`npm --prefix ui run typecheck`、UI、世界书清单、常驻模块、兼容外链与固定清单构建均通过；`npm test` **374/374 通过，0 失败、0 跳过**（含真实 Chromium 浏览器回归与三封信多表情头像/悬浮翻页/大厅切图/回退验证）。
+
 # 2026.11.25.1 多核心同槽渲染隔离、@@activate 兼容与本轮加载状态
 
 已正式发布 [v2026.11.25.1](https://github.com/Adirm007/reader/releases/tag/v2026.11.25.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `00887c89193a5f36b82d747156cd8f3e86f9dab2`，分发提交 D 为 `2ba33272752583ef566ab0b453f13e13cee00903`；固定正则附件 28,451 字节，SHA-256 为 `ad89947a11c618bdc9d2b1ae32dbf54c5614221d0e5c8dceef79f699fdfb44a0`。
