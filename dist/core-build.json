@@ -1,14 +1,14 @@
 {
   "runtime": {
-    "sha256": "2443bf0ac3209dfc114e431c6362e70fb4e177b74adb407fdef001cbd18c1618",
-    "bytes": 1749219
+    "sha256": "610006404da367d26aaea18fce03b58a342f04c9e5d104133f5bbdeedad72981",
+    "bytes": 1768997
   },
   "cardRuntime": {
-    "sha256": "33051abefe64d94205478a645e94ede247dff8357aadaf56747e9d1808f53768",
-    "bytes": 1764789
+    "sha256": "73ee4eea3f4965fa90aa1847038d25ea176d80aa3cb06f038c265409fd5a6ec5",
+    "bytes": 1784567
   },
   "letter": {
-    "sha256": "83be508a93b9302da9e63bc5ed9354fdc617763b5f228b1eb2051abdf0465bd9",
-    "bytes": 165229
+    "sha256": "5ce10aba087398e99cd0d3a433813528570a58d898f19115da81441f0a206ec1",
+    "bytes": 170442
   }
 }

@@ -149,7 +149,7 @@ test('lobby 命运抽卡 always opens the gacha panel with the current lobby the
   const win = {__readerControllerAlive: true, TavernHelper, parent: pW, localStorage: {getItem: () => null}, fetch: () => 'fetched'};
   let theme = 'summer';
   const sandbox = vm.createContext({window: win, pD, pW, Event: class { constructor(type) { this.type = type; } }, console: {...console, error() {}},
-    pToast: message => toasts.push(message), ReaderTransactions: {id: 'tx'}, getVisualTheme: () => theme, getStandingArtUrl: () => 'https://img.example/fig.png', getAvatarUrl: () => 'https://img.example/scene.png',
+    pToast: message => toasts.push(message), ReaderTransactions: {id: 'tx'}, getVisualTheme: () => theme, getStandingArtUrl: () => 'https://img.example/fig.png', getAvatarUrl: () => 'https://img.example/scene.png', dreamLobbyExpr: () => 1,
     SX_CHIBI: {gacha_a: 'https://img.example/sx-a.png', gacha_b: 'https://img.example/sx-b.png'}, dlbFpLater() {},
     dreamApplyApiRoute: (route, config) => ({...config, custom_api: {route}})});
   vm.runInContext(['dreamGachaPrice', 'dreamGachaMini', 'dreamGachaCostText', 'dreamGachaTheme', 'dreamGachaArt', 'dreamGachaHelper', 'dreamGachaAlive', 'dreamOpenGacha', 'pOrderItem'].map(name => declaration(legacy, name)).join('\n'), sandbox);

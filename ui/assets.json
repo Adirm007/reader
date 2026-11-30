@@ -4,88 +4,88 @@
  "commit": null,
  "files": {
   "cafe/avatar/black_knit": {
-   "path": "assets/ui/cafe/avatar-black_knit.5bd2f66f.webp",
-   "bytes": 10918,
-   "sha256": "5bd2f66f59c3642a4ced6c8f30a1b5ea54e8eb74c8d698f2eeabb9c305e963da",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-black_knit.978d0684.webp",
+   "bytes": 24462,
+   "sha256": "978d0684d78b389ce48dd528f9abcc3c30764aa2f60c3b7a32ddae22ed4b73d6",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/classic": {
-   "path": "assets/ui/cafe/avatar-classic.1c46c705.webp",
-   "bytes": 13294,
-   "sha256": "1c46c70516db471af0eedfc86cd09a582d91f2f7530de375c71e026ff6290035",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-classic.026d8d85.webp",
+   "bytes": 25048,
+   "sha256": "026d8d85065ed6dbb3fd848a075e54d9822387429513dea6da4c836ab9fb929b",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/cold_look": {
-   "path": "assets/ui/cafe/avatar-cold_look.0fba40d3.webp",
-   "bytes": 13896,
-   "sha256": "0fba40d3985bf0b218b448602c118982493fff5e83d8da7aaca1cb7945aca274",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-cold_look.19d6ed08.webp",
+   "bytes": 25340,
+   "sha256": "19d6ed08ec946fb787e41549f891a5d390e593b164ccc4f5daebdcf30e7e432d",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/default": {
-   "path": "assets/ui/cafe/avatar-default.35aaa22e.webp",
-   "bytes": 15700,
-   "sha256": "35aaa22ecaaee47b85b735a19714111aec19dafe1048ba38c1ed8c034ff442ba",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-default.863d8ab5.webp",
+   "bytes": 25460,
+   "sha256": "863d8ab5103ee828d50cfae75089fb2fa55e1a9661eb580d2bb1cef0fbdaac1b",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/dino_pajama": {
-   "path": "assets/ui/cafe/avatar-dino_pajama.1a1937e2.webp",
-   "bytes": 15156,
-   "sha256": "1a1937e2d13809e385bdc444ac756b4bbd7dfbe9f09702e67586225fbf5b9285",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-dino_pajama.4020143d.webp",
+   "bytes": 25024,
+   "sha256": "4020143d13dd66058ea5166a515c37d88380b1199800ea9b901c87af269ccc86",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/jacket_work": {
-   "path": "assets/ui/cafe/avatar-jacket_work.b01e07fa.webp",
-   "bytes": 13610,
-   "sha256": "b01e07fa46e204b5668ef9a052605e5ca3daaaaa6c50ea2d418cc75b2b3ede4b",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-jacket_work.119942b9.webp",
+   "bytes": 23592,
+   "sha256": "119942b9dd7100b9affe120bb16662ef4519f71adf3421033c177df943c8da7b",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/knit_linen": {
-   "path": "assets/ui/cafe/avatar-knit_linen.612dc65b.webp",
-   "bytes": 14216,
-   "sha256": "612dc65bcb4adb992da92193a6674835cb77861f648a968e9663c79f00d4c68e",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-knit_linen.f634cefc.webp",
+   "bytes": 28398,
+   "sha256": "f634cefc17ecccd581d9ca0950592034bf9e2629fbfe8b9c2f7f61197a295cb4",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/nailong_pajama": {
-   "path": "assets/ui/cafe/avatar-nailong_pajama.ebcf80f7.webp",
-   "bytes": 14102,
-   "sha256": "ebcf80f7fcef295192792663c5bf8cd8d1286cb102741141cb0f98afa15a3e56",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-nailong_pajama.061c323e.webp",
+   "bytes": 28238,
+   "sha256": "061c323e768fb655fc805d01cd735875c77712913426eaf4da5b109d579bfcd2",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/victoria1": {
-   "path": "assets/ui/cafe/avatar-victoria1.56b7d5bd.webp",
-   "bytes": 13288,
-   "sha256": "56b7d5bd607a87074a91678593380efcfe86c4acb38f14507ba9452a17b80755",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-victoria1.eb2362dd.webp",
+   "bytes": 25572,
+   "sha256": "eb2362dd684abd9fae7f0be7e1489e497990891634af5a0c567d49f931cf7338",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/western_short": {
-   "path": "assets/ui/cafe/avatar-western_short.72b24436.webp",
-   "bytes": 13582,
-   "sha256": "72b244361a6fa3822188948a7e217326277a5983875cdf64ac8ae4c24cebe57b",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-western_short.95c199b0.webp",
+   "bytes": 26292,
+   "sha256": "95c199b01944506ecb3710b5312a5720dc697059c7b3dfc0fb700bcb39cdc981",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/white_hoodie": {
-   "path": "assets/ui/cafe/avatar-white_hoodie.bc4520f2.webp",
-   "bytes": 13826,
-   "sha256": "bc4520f2e0e803216ebba657a125b153ea09432a7c98ea463c9ac901bcd97c5e",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-white_hoodie.f737ea2d.webp",
+   "bytes": 27030,
+   "sha256": "f737ea2d692380ea9b89f6efb8786720ecfd02ded7f40ec09e1a8997f72a5084",
+   "w": 384,
+   "h": 384
   },
   "cafe/avatar/white_mohair": {
-   "path": "assets/ui/cafe/avatar-white_mohair.bc6417c1.webp",
-   "bytes": 16562,
-   "sha256": "bc6417c1c30ea1b71d55de8179e6f50a9d988a424869edb20b0440c135c9142e",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/cafe/avatar-white_mohair.d1425983.webp",
+   "bytes": 23156,
+   "sha256": "d1425983d34a88d102cf7043c608c0014c41c6ed88e32c33a94cb4d0ca179e0b",
+   "w": 384,
+   "h": 384
   },
   "cafe/letter-scene": {
    "path": "assets/ui/cafe/letter-scene.0f6535ee.webp",
@@ -249,86 +249,86 @@
    "h": 357
   },
   "cafe/standing/black_knit": {
-   "path": "assets/ui/cafe/standing-black_knit.d4978d2e.webp",
-   "bytes": 88264,
-   "sha256": "d4978d2eb17b676b4d33c4ced6e2aa9d14894360b272fe7aaf6275a8a2463965",
+   "path": "assets/ui/cafe/standing-black_knit.2581c43a.webp",
+   "bytes": 85638,
+   "sha256": "2581c43a34117c592aad06ae1bf802aac45be3cac80a3dcf6c4914d96472981f",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/classic": {
-   "path": "assets/ui/cafe/standing-classic.a877a838.webp",
-   "bytes": 99936,
-   "sha256": "a877a838ec50c5a253c678843aaeac4d2ca8f8cff7e478b94ca798765f213dfb",
+   "path": "assets/ui/cafe/standing-classic.0cddcfd0.webp",
+   "bytes": 96148,
+   "sha256": "0cddcfd037737a9481c3395d75b6e54d98bfa08bb8f2eb9eb94d2980d1e1b488",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/cold_look": {
-   "path": "assets/ui/cafe/standing-cold_look.779f85e9.webp",
-   "bytes": 94816,
-   "sha256": "779f85e9d164e71552839aec3193afe126e4cfbd6c267b906281c00b95e887e2",
+   "path": "assets/ui/cafe/standing-cold_look.5d56f053.webp",
+   "bytes": 90894,
+   "sha256": "5d56f0539e5309138facf31e601f60a8e60adf732dd50c642e6f4b676d565ad4",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/default": {
-   "path": "assets/ui/cafe/standing-default.9afbe9dc.webp",
-   "bytes": 45420,
-   "sha256": "9afbe9dc0be44f8e73dd1e34633f655b7474cb76f960a322219fb3674409c7af",
+   "path": "assets/ui/cafe/standing-default.e70f20ad.webp",
+   "bytes": 77034,
+   "sha256": "e70f20add984ed496a78466da38826fded54e176c5a20905efb09efad92cc80d",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/dino_pajama": {
-   "path": "assets/ui/cafe/standing-dino_pajama.16ced72d.webp",
-   "bytes": 57272,
-   "sha256": "16ced72d8e20ade4a8065dbe8b61acbf909b5fef2dec464ad52f751d1f487e24",
+   "path": "assets/ui/cafe/standing-dino_pajama.8d2ee7bf.webp",
+   "bytes": 73930,
+   "sha256": "8d2ee7bfdb6c98a66629a90f7106d231d71f6405da0eaed15019f3c6e90767af",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/jacket_work": {
-   "path": "assets/ui/cafe/standing-jacket_work.68bf0aa8.webp",
-   "bytes": 95618,
-   "sha256": "68bf0aa8b4c4646bd60efa9363726b5c84a4d2faa3261f7860eb5ce72251d58c",
+   "path": "assets/ui/cafe/standing-jacket_work.b9d04c64.webp",
+   "bytes": 86696,
+   "sha256": "b9d04c64b3639bc8f1c436eb5b18e8d1bc30dc4859dbff2c8ba5795a4183981f",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/knit_linen": {
-   "path": "assets/ui/cafe/standing-knit_linen.6a1cb6d6.webp",
-   "bytes": 75866,
-   "sha256": "6a1cb6d6eba8f8cef033520a88773fc84d01c265afa61ee8d2ed47eba4306a68",
+   "path": "assets/ui/cafe/standing-knit_linen.46e9d24e.webp",
+   "bytes": 114128,
+   "sha256": "46e9d24ebb098659264e8a6c05d7ff2db0933b179c2f0777384a221e16827d0c",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/nailong_pajama": {
-   "path": "assets/ui/cafe/standing-nailong_pajama.2dc76298.webp",
-   "bytes": 57546,
-   "sha256": "2dc76298eb651391e6bab52bd3a8afe17136d3cefd879e42b33b1dc3e692b24e",
+   "path": "assets/ui/cafe/standing-nailong_pajama.a6022ef5.webp",
+   "bytes": 78624,
+   "sha256": "a6022ef5c86f0ee86b4b36511d2bbfbc6b9ca49a12a0b511e457e4665e7f3185",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/victoria1": {
-   "path": "assets/ui/cafe/standing-victoria1.e37303e3.webp",
-   "bytes": 70272,
-   "sha256": "e37303e314f76b0a00f3377820e58a975352d3007dedd9696e5b17d0db0bd3e1",
+   "path": "assets/ui/cafe/standing-victoria1.175e3b03.webp",
+   "bytes": 96192,
+   "sha256": "175e3b03133ac835dd447da4081f3eb3e1f6991f1f2da21e5606f2e026a10fc7",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/western_short": {
-   "path": "assets/ui/cafe/standing-western_short.eed64d28.webp",
-   "bytes": 93636,
-   "sha256": "eed64d283b9223c55d1c823a053d32ae469a86151139c0f643295645dcae12e7",
+   "path": "assets/ui/cafe/standing-western_short.877e0d1c.webp",
+   "bytes": 88566,
+   "sha256": "877e0d1c9c47b6b60ca0463410f71dd0241f20b9d9ddb365b10a6c8a7d5d311a",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/white_hoodie": {
-   "path": "assets/ui/cafe/standing-white_hoodie.d6849ce5.webp",
-   "bytes": 96194,
-   "sha256": "d6849ce57b26650a3336c0abb372ac1ee78074d683bae698b1dc1cb4e23ef9dc",
+   "path": "assets/ui/cafe/standing-white_hoodie.7f17f7f2.webp",
+   "bytes": 100754,
+   "sha256": "7f17f7f250df54f13eec351590a1ebbe0b49f412c7229391011d8035898f9713",
    "w": 832,
    "h": 1216
   },
   "cafe/standing/white_mohair": {
-   "path": "assets/ui/cafe/standing-white_mohair.cb050802.webp",
-   "bytes": 79090,
-   "sha256": "cb0508024307a68752a6199b24c7b985f9181c5aff55aa6010070245e26332da",
+   "path": "assets/ui/cafe/standing-white_mohair.61dfb411.webp",
+   "bytes": 62908,
+   "sha256": "61dfb41165c4c528754adb14af5841512b314963ccfd5d7b8f209fb6f846cefc",
    "w": 832,
    "h": 1216
   },
@@ -363,88 +363,88 @@
    "sha256": "ceb76534f27953681c86ec797f013917d0751931f0590fe20e3203dd99191a71"
   },
   "ink/avatar/black_knit": {
-   "path": "assets/ui/ink/avatar-black_knit.4d053e9d.webp",
-   "bytes": 13610,
-   "sha256": "4d053e9d8b5b35854e881148d4f6188b435b523fd31462838d16f335f17e5df3",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-black_knit.5eccc44f.webp",
+   "bytes": 28490,
+   "sha256": "5eccc44fb110d7b4db3672b678272369590dd19aac74b113804c86c80f0e4c0a",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/classic": {
-   "path": "assets/ui/ink/avatar-classic.902f5516.webp",
-   "bytes": 15898,
-   "sha256": "902f551602a5a05a9b7651e3e257cb8e5a88e56a33c2d03c5608c252b5846a25",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-classic.598da605.webp",
+   "bytes": 21900,
+   "sha256": "598da605397b920c73e52a03b90a92bfffe3060fdf5db64530e8818f80cd35c5",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/cold_look": {
-   "path": "assets/ui/ink/avatar-cold_look.665262e2.webp",
-   "bytes": 15590,
-   "sha256": "665262e2eb630a4de0ef86ca44f8b1c3ff3f16538f59437d8519dfe2c8d3342a",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-cold_look.9d112496.webp",
+   "bytes": 25242,
+   "sha256": "9d112496fd285be61f73ad09ffc7f60a972a78aa03884e1b6bd4ea8d964ff59d",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/default": {
-   "path": "assets/ui/ink/avatar-default.34af4a16.webp",
-   "bytes": 11522,
-   "sha256": "34af4a16731d0e4feec3a2f055ca671acd76e6890914d11105eaacd90f764452",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-default.34b1eeeb.webp",
+   "bytes": 27530,
+   "sha256": "34b1eeeb009c8535cc38090c04492520f7b3d33128ae1d2c8d75bef21d8ae85d",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/dino_pajama": {
-   "path": "assets/ui/ink/avatar-dino_pajama.92eeac8f.webp",
-   "bytes": 15138,
-   "sha256": "92eeac8f8c79815f50ac098517165ec4b11124f0865d95d1f4e01b10158a6966",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-dino_pajama.e4e4de3d.webp",
+   "bytes": 30294,
+   "sha256": "e4e4de3d6b8ba6524cbd6622ef8c80db2d5e97a60fb85fa792d3c2388cdabda8",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/jacket_work": {
-   "path": "assets/ui/ink/avatar-jacket_work.157927cf.webp",
-   "bytes": 15090,
-   "sha256": "157927cf2749001c73e04ac0b08e0892f60a0e392fb80739e8e0ae54d1017a5f",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-jacket_work.e93e9b2d.webp",
+   "bytes": 27658,
+   "sha256": "e93e9b2dca5fc32410f035b2a557828c08fe2f880d2312b659c884aafe046cb2",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/knit_linen": {
-   "path": "assets/ui/ink/avatar-knit_linen.38da4a21.webp",
-   "bytes": 14848,
-   "sha256": "38da4a210799134a4f463cfa8db5ec42e964d72414f79e255f1bfe6c6b67e0bb",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-knit_linen.0463d3d3.webp",
+   "bytes": 23408,
+   "sha256": "0463d3d3982310f75c2a98640a05c221fbee3ec1b77a752d6870ae7e67e065e0",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/nailong_pajama": {
-   "path": "assets/ui/ink/avatar-nailong_pajama.8b631de2.webp",
-   "bytes": 14550,
-   "sha256": "8b631de28a4c5374f88a6207dbb4c6c1f4b5467634f337769958f73359acca76",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-nailong_pajama.a1de0b90.webp",
+   "bytes": 25600,
+   "sha256": "a1de0b90594e492ff65a309771494977d2490cfb9365af97fc83fb5c00e4a874",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/victoria1": {
-   "path": "assets/ui/ink/avatar-victoria1.cbe4df5d.webp",
-   "bytes": 15936,
-   "sha256": "cbe4df5dc06a2bbad59fbf83246c742c9fc01a2d7f3b6e946828fd25cb7c061e",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-victoria1.1fb7b2df.webp",
+   "bytes": 24956,
+   "sha256": "1fb7b2df8d99b8a9436d553ed9adf38bee314f0ee696bcd94e597fbbe5ea9f86",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/western_short": {
-   "path": "assets/ui/ink/avatar-western_short.8394c5e4.webp",
-   "bytes": 14372,
-   "sha256": "8394c5e4c614bd2d3d109f6490be2e51fb3b9b3e28943c5ac6cb0222ab32b207",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-western_short.d5289f3e.webp",
+   "bytes": 22660,
+   "sha256": "d5289f3e4e8ca9e234e72f85e275f6b76f8251b77a2a65222b5342fbd49628da",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/white_hoodie": {
-   "path": "assets/ui/ink/avatar-white_hoodie.4d208f52.webp",
-   "bytes": 13002,
-   "sha256": "4d208f529fc3b307522bee66a51d302823b72cf529be16d157d4ce57e3972499",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-white_hoodie.3207257e.webp",
+   "bytes": 25738,
+   "sha256": "3207257eabaf240d80b48a5f22d2238fe2570de55bb146453e060497dc67e066",
+   "w": 384,
+   "h": 384
   },
   "ink/avatar/white_mohair": {
-   "path": "assets/ui/ink/avatar-white_mohair.0fdba952.webp",
-   "bytes": 15540,
-   "sha256": "0fdba952ca7fde25dd2843ad0be684cbfc59dfb54eae55c3bd7703c9c6dab45e",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/ink/avatar-white_mohair.3d6dde44.webp",
+   "bytes": 22442,
+   "sha256": "3d6dde4456dc2269e3b5d0dda3885f7173306b870d25a4f377279012bf8e7923",
+   "w": 384,
+   "h": 384
   },
   "ink/letter-scene": {
    "path": "assets/ui/ink/letter-scene.a1c15143.webp",
@@ -629,172 +629,172 @@
    "h": 768
   },
   "ink/standing/black_knit": {
-   "path": "assets/ui/ink/standing-black_knit.9835e389.webp",
-   "bytes": 87092,
-   "sha256": "9835e3894e7babc173d65c6c23fe423bbf82bfb209674f3e847290933e2523d6",
+   "path": "assets/ui/ink/standing-black_knit.b91ab2f0.webp",
+   "bytes": 126178,
+   "sha256": "b91ab2f06ec478b935cbead58a3e64160a97690278d2639b1dd267651a1b8e38",
    "w": 832,
    "h": 1216
   },
   "ink/standing/classic": {
-   "path": "assets/ui/ink/standing-classic.a03504f5.webp",
-   "bytes": 100948,
-   "sha256": "a03504f5d55b9c89b42509ff498d32c1c5e112f6b4fba7b7c867da62a87cf8d4",
+   "path": "assets/ui/ink/standing-classic.dc878dc3.webp",
+   "bytes": 89782,
+   "sha256": "dc878dc312d957cd61cd6b2fb13ea1d3dc2771dc4ef698ced75a37c065d2791c",
    "w": 832,
    "h": 1216
   },
   "ink/standing/cold_look": {
-   "path": "assets/ui/ink/standing-cold_look.55da91ae.webp",
-   "bytes": 88726,
-   "sha256": "55da91ae046e9b52b7fc435bf1914d14de6ba37592a30cd1f65c1988eac3e556",
+   "path": "assets/ui/ink/standing-cold_look.0d4b6cda.webp",
+   "bytes": 122102,
+   "sha256": "0d4b6cda4c15841cab8f4d7bec3e839aa01dab6d96fd9397487e4fed080ddae0",
    "w": 832,
    "h": 1216
   },
   "ink/standing/default": {
-   "path": "assets/ui/ink/standing-default.571ec09d.webp",
-   "bytes": 65776,
-   "sha256": "571ec09dabcef311ef8b15bdae48401d6f82cdc5f0a4da27ef7f36080f72da7f",
+   "path": "assets/ui/ink/standing-default.bbf9303d.webp",
+   "bytes": 85512,
+   "sha256": "bbf9303d34fa93c1051efb889f5a93af42ef26578358ac9aa9fc0edfba8b8382",
    "w": 832,
    "h": 1216
   },
   "ink/standing/dino_pajama": {
-   "path": "assets/ui/ink/standing-dino_pajama.4c5d69b8.webp",
-   "bytes": 120350,
-   "sha256": "4c5d69b857a446c7c6e58a5e05050eb21151856d559ac13eeb25d90e1a929b3f",
+   "path": "assets/ui/ink/standing-dino_pajama.1212d6f8.webp",
+   "bytes": 143364,
+   "sha256": "1212d6f87e0d65bdc44c1d999b2b1b62197e76cbfba2c1570de0d9ebac75eba7",
    "w": 832,
    "h": 1216
   },
   "ink/standing/jacket_work": {
-   "path": "assets/ui/ink/standing-jacket_work.6c4f894f.webp",
-   "bytes": 87714,
-   "sha256": "6c4f894f0974bc92d8bf65d0ac39e0f13dce7a1821288cca0f337a4a66e70a84",
+   "path": "assets/ui/ink/standing-jacket_work.e76d1db4.webp",
+   "bytes": 135428,
+   "sha256": "e76d1db4c835146d1cb35ebe8eb74d867e7e2cbebf9f8e7485bf265f49fbcdea",
    "w": 832,
    "h": 1216
   },
   "ink/standing/knit_linen": {
-   "path": "assets/ui/ink/standing-knit_linen.7cffd469.webp",
-   "bytes": 88550,
-   "sha256": "7cffd469ae25f7e87e11a6c1e09ea8c2e3d5a45ebb1f8895713f416e9454233a",
+   "path": "assets/ui/ink/standing-knit_linen.b90fe50a.webp",
+   "bytes": 68726,
+   "sha256": "b90fe50af2bec7ce9a8f04de8d1a4eca68d349658ad4b9d740d6c92077db24f6",
    "w": 832,
    "h": 1216
   },
   "ink/standing/nailong_pajama": {
-   "path": "assets/ui/ink/standing-nailong_pajama.68d07f1d.webp",
-   "bytes": 98754,
-   "sha256": "68d07f1d5de8a01f63af8e274476d4235fda2fc0bc0fb45defd6da581842e4c3",
+   "path": "assets/ui/ink/standing-nailong_pajama.a2600a59.webp",
+   "bytes": 92854,
+   "sha256": "a2600a597a5153024626d70558db786010e8cfc58981159cd0ff34be6701ef33",
    "w": 832,
    "h": 1216
   },
   "ink/standing/victoria1": {
-   "path": "assets/ui/ink/standing-victoria1.9dc62e72.webp",
-   "bytes": 79586,
-   "sha256": "9dc62e72555066c359d67bd5449ffeafe0fd56a89b8cf981ade9a23b64f6b546",
+   "path": "assets/ui/ink/standing-victoria1.e51ee24e.webp",
+   "bytes": 98148,
+   "sha256": "e51ee24eac43def6ce38bb6c965120288977bad724aead08d3ae8b1dbf127db2",
    "w": 832,
    "h": 1216
   },
   "ink/standing/western_short": {
-   "path": "assets/ui/ink/standing-western_short.7d27dbd9.webp",
-   "bytes": 77678,
-   "sha256": "7d27dbd97b0dea482be415f09b3292c8f317a59a577699cb64f095296bc3d8d7",
+   "path": "assets/ui/ink/standing-western_short.8ce2a4a2.webp",
+   "bytes": 108052,
+   "sha256": "8ce2a4a24a0eec0baa1c1eca7757b54c6ba40729caf8a23b082bc55ad6b64e7f",
    "w": 832,
    "h": 1216
   },
   "ink/standing/white_hoodie": {
-   "path": "assets/ui/ink/standing-white_hoodie.3139f0f8.webp",
-   "bytes": 114440,
-   "sha256": "3139f0f8c578e9b8a928e349f51bd30505b03f1d36f6445f252afdf34024bed4",
+   "path": "assets/ui/ink/standing-white_hoodie.2f893e40.webp",
+   "bytes": 107506,
+   "sha256": "2f893e40fbf45a0033241e29f0f6462c2829be58da3cfe873e56e2cf5c443bf0",
    "w": 832,
    "h": 1216
   },
   "ink/standing/white_mohair": {
-   "path": "assets/ui/ink/standing-white_mohair.bfef4f1a.webp",
-   "bytes": 82722,
-   "sha256": "bfef4f1ab0c01d579fe142e9fb3beb1fc8aab9c4285718b081a78c367df5fe48",
+   "path": "assets/ui/ink/standing-white_mohair.262d97a8.webp",
+   "bytes": 82714,
+   "sha256": "262d97a82824519d2f97ed9808190a5d111a2e6c34e7897fd7dde5dfb246d122",
    "w": 832,
    "h": 1216
   },
   "summer/avatar/black_knit": {
-   "path": "assets/ui/summer/avatar-black_knit.c4f5ae98.webp",
-   "bytes": 11634,
-   "sha256": "c4f5ae9820cff34c8910d275c778e6041d5c85d2639e15843e86aecb26d9e8cf",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-black_knit.581e7628.webp",
+   "bytes": 24734,
+   "sha256": "581e7628a534481b18068d48beeb65be1bce8e41f6fe0f6cca82dcb7f286598a",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/classic": {
-   "path": "assets/ui/summer/avatar-classic.141b8aa3.webp",
-   "bytes": 11034,
-   "sha256": "141b8aa389e000dc8e5dbaefdcb6f64b99134630c3e6fb74536a40b056c02584",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-classic.b2c775b8.webp",
+   "bytes": 30580,
+   "sha256": "b2c775b82c196caaf4b3088ac4414c1b68eed7d6ddf9981784a2920f9ffb1676",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/cold_look": {
-   "path": "assets/ui/summer/avatar-cold_look.2f6d164a.webp",
-   "bytes": 15684,
-   "sha256": "2f6d164ad21202913707511e510c8a7e4926ac7673fd12eef9f6cde5c0968d0b",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-cold_look.b7992ca6.webp",
+   "bytes": 22778,
+   "sha256": "b7992ca6b06e5184d872e0833cc5dc9ca2bdb9d84c7b090b1fb3fa07f10c962a",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/default": {
-   "path": "assets/ui/summer/avatar-default.ff14d4af.webp",
-   "bytes": 10200,
-   "sha256": "ff14d4aff86b176aed7f4cc2186a0a0c1566bf81bd4cc341fc2511973cde99b1",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-default.961f5aff.webp",
+   "bytes": 22082,
+   "sha256": "961f5aff187257689a7d42cebfbc09de43e0f60047e9951b17a20eb853622b57",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/dino_pajama": {
-   "path": "assets/ui/summer/avatar-dino_pajama.2fe08a15.webp",
-   "bytes": 13174,
-   "sha256": "2fe08a156fe801fa15c09c16d732792a5a801006a730accf26c90d5c96fb21e5",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-dino_pajama.17981075.webp",
+   "bytes": 25102,
+   "sha256": "17981075749f01e56b40d7833892dd5181a5190985560ddd5a30d84e33852955",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/jacket_work": {
-   "path": "assets/ui/summer/avatar-jacket_work.562d4e87.webp",
-   "bytes": 9938,
-   "sha256": "562d4e87cd0a917af8b13140716d1f40b30573d59de2b0c8fa0836687f5c6b11",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-jacket_work.f3a75279.webp",
+   "bytes": 23498,
+   "sha256": "f3a752798931c2301800c930bf7730d6cc03174417339fd7c067757a1869ee41",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/knit_linen": {
-   "path": "assets/ui/summer/avatar-knit_linen.55934907.webp",
-   "bytes": 11658,
-   "sha256": "5593490700e81db1565531d55e14d24408ebc3b82fc96878d30b5f18148bd0ec",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-knit_linen.9bc740c2.webp",
+   "bytes": 29340,
+   "sha256": "9bc740c21c3df7a5247a59d21ba9048feb734d29e74abd14cc0559e44c60414f",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/nailong_pajama": {
-   "path": "assets/ui/summer/avatar-nailong_pajama.a16faaf2.webp",
-   "bytes": 15368,
-   "sha256": "a16faaf2929774ee4ed2e3706085d27dd35d18c1ae1833f870523e5f58dc6674",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-nailong_pajama.24b98686.webp",
+   "bytes": 24678,
+   "sha256": "24b98686393e1eb6e757d3cc281d1bae9153ebdc74c1c078cca929d337320521",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/victoria1": {
-   "path": "assets/ui/summer/avatar-victoria1.a33230d5.webp",
-   "bytes": 13496,
-   "sha256": "a33230d5060bcfbcb6a2131097fc0b927908cb5599acdd7e5dfe9db6e27ed284",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-victoria1.d27086e0.webp",
+   "bytes": 22312,
+   "sha256": "d27086e04c3b19c816c63486f5ffa76d07c94de9fa6e119d8a18008f6c955d2b",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/western_short": {
-   "path": "assets/ui/summer/avatar-western_short.e5defc6d.webp",
-   "bytes": 11760,
-   "sha256": "e5defc6da9b5602b1d46702a3a8e1e1ac34bddbaf605e406bc751052780d6e43",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-western_short.4bf8c5f4.webp",
+   "bytes": 25042,
+   "sha256": "4bf8c5f49bd7cf39fb83ba6f604ace3ff143c3c02b622aaa4bc8e9ca8a87ec27",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/white_hoodie": {
-   "path": "assets/ui/summer/avatar-white_hoodie.c15c2df7.webp",
-   "bytes": 9624,
-   "sha256": "c15c2df70d3024661f933527a120ec86a28137c6b6cbf9525f58a8a71ca366fa",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-white_hoodie.a90ce66f.webp",
+   "bytes": 25678,
+   "sha256": "a90ce66fce6ca0936b673589bac0318b616552854f7445810899166c0a945074",
+   "w": 384,
+   "h": 384
   },
   "summer/avatar/white_mohair": {
-   "path": "assets/ui/summer/avatar-white_mohair.79bac79b.webp",
-   "bytes": 13268,
-   "sha256": "79bac79bc2cd463ff18e3d247bca82064ad26a1cdf964ab65c7963c32a59cade",
-   "w": 256,
-   "h": 256
+   "path": "assets/ui/summer/avatar-white_mohair.32fad462.webp",
+   "bytes": 26648,
+   "sha256": "32fad4623947e74181e985a716985728957011214f8a10f6ead22d6c047406a1",
+   "w": 384,
+   "h": 384
   },
   "summer/letter-scene": {
    "path": "assets/ui/summer/letter-scene.439e0ea0.webp",
@@ -986,86 +986,86 @@
    "h": 302
   },
   "summer/standing/black_knit": {
-   "path": "assets/ui/summer/standing-black_knit.f5b52f5f.webp",
-   "bytes": 91448,
-   "sha256": "f5b52f5f24dce1e1c5cbbc2d22fc3c385bad5dbb3ae18fdc93caea734b6f03ae",
+   "path": "assets/ui/summer/standing-black_knit.ee90b89b.webp",
+   "bytes": 99910,
+   "sha256": "ee90b89b5cf22c03986cc88f1c262e8602f3352c603974809e89bc77c3ee4bef",
    "w": 832,
    "h": 1216
   },
   "summer/standing/classic": {
-   "path": "assets/ui/summer/standing-classic.aa728449.webp",
-   "bytes": 132060,
-   "sha256": "aa7284497954adbb6663d41816d8ff7ca0f53bc8baf124cef3ffc71cf3b9e3ba",
+   "path": "assets/ui/summer/standing-classic.1c0d758a.webp",
+   "bytes": 138012,
+   "sha256": "1c0d758a71d74566ec31dcb999dfbf00dfbdbf70e217e89ee316bc9d3e0702b6",
    "w": 832,
    "h": 1216
   },
   "summer/standing/cold_look": {
-   "path": "assets/ui/summer/standing-cold_look.e5804f03.webp",
-   "bytes": 90668,
-   "sha256": "e5804f0312b3eccc2cba9f24aea8e4d5be9d91a4423e05595db9a673d7d5c2f9",
+   "path": "assets/ui/summer/standing-cold_look.2c6b3902.webp",
+   "bytes": 80700,
+   "sha256": "2c6b3902ae7b61a2328c46280685d3a3cad6d530aaef00936b24acc4e0da0b70",
    "w": 832,
    "h": 1216
   },
   "summer/standing/default": {
-   "path": "assets/ui/summer/standing-default.bdc322c6.webp",
-   "bytes": 56666,
-   "sha256": "bdc322c6f0b9ca89bf3066a79d88451da4987ddab43612ee279edeef90e89e0e",
+   "path": "assets/ui/summer/standing-default.3c968f41.webp",
+   "bytes": 63510,
+   "sha256": "3c968f4196c1bb9bd3ec60e4a57438fe333679337797002e983ea22511f8b2a3",
    "w": 832,
    "h": 1216
   },
   "summer/standing/dino_pajama": {
-   "path": "assets/ui/summer/standing-dino_pajama.9c8ba6e8.webp",
-   "bytes": 61042,
-   "sha256": "9c8ba6e80211576203fe6a272006f8225681929c0c143fbd16f30b4d65331c26",
+   "path": "assets/ui/summer/standing-dino_pajama.982ec996.webp",
+   "bytes": 88124,
+   "sha256": "982ec9961f7b531e164efab74cc0c235d77acfe22b3b91b86d81a5fddb7d5ea0",
    "w": 832,
    "h": 1216
   },
   "summer/standing/jacket_work": {
-   "path": "assets/ui/summer/standing-jacket_work.9c6fb828.webp",
-   "bytes": 138756,
-   "sha256": "9c6fb828b6d396a50c52eb73d85d4489723228c3018cc6cfed7ac9631b2c79e3",
+   "path": "assets/ui/summer/standing-jacket_work.1aa7a664.webp",
+   "bytes": 73060,
+   "sha256": "1aa7a66477cbd23d61caa85769b98e37342699dd39595532d7aebcdf2ec8ada6",
    "w": 832,
    "h": 1216
   },
   "summer/standing/knit_linen": {
-   "path": "assets/ui/summer/standing-knit_linen.51b74fcd.webp",
-   "bytes": 100648,
-   "sha256": "51b74fcd8192367ad85637864b76abd97e172ecce04c4c81c31b5d841414b1fc",
+   "path": "assets/ui/summer/standing-knit_linen.6b77227e.webp",
+   "bytes": 122386,
+   "sha256": "6b77227eee8ec5225c68d2b806ab8d5fb8d769166f7fe79277c394aef02a6382",
    "w": 832,
    "h": 1216
   },
   "summer/standing/nailong_pajama": {
-   "path": "assets/ui/summer/standing-nailong_pajama.d2c9ee81.webp",
-   "bytes": 71486,
-   "sha256": "d2c9ee815971d8497d78acbdbeb667cdaab1d6c626b83748ae73f3376e9ce3c2",
+   "path": "assets/ui/summer/standing-nailong_pajama.a79e0ef4.webp",
+   "bytes": 63872,
+   "sha256": "a79e0ef4df3244a02f7dfdc679eed9ed40818bc89fd6c1182987c8e7f0ce3b88",
    "w": 832,
    "h": 1216
   },
   "summer/standing/victoria1": {
-   "path": "assets/ui/summer/standing-victoria1.454feb56.webp",
-   "bytes": 86444,
-   "sha256": "454feb56a0b9bd30016de3295b8961c029e4dcb3e7974d5b9e1c1c6771d83164",
+   "path": "assets/ui/summer/standing-victoria1.e83e5985.webp",
+   "bytes": 68804,
+   "sha256": "e83e59856ae2877e118410071d7b153c21d23046c0682cb28846160f6a67eead",
    "w": 832,
    "h": 1216
   },
   "summer/standing/western_short": {
-   "path": "assets/ui/summer/standing-western_short.b6cee789.webp",
-   "bytes": 87900,
-   "sha256": "b6cee7890189046480e230fcc0eabe0b8fc5b8f6cab220d973e13430411e47bd",
+   "path": "assets/ui/summer/standing-western_short.edcb6b1d.webp",
+   "bytes": 89482,
+   "sha256": "edcb6b1d91ee6b07f4685439b7d1cce31ef84f2fc895d83d3ee91846171d58a1",
    "w": 832,
    "h": 1216
   },
   "summer/standing/white_hoodie": {
-   "path": "assets/ui/summer/standing-white_hoodie.ab7e72ed.webp",
-   "bytes": 91766,
-   "sha256": "ab7e72ed12d989c218ca90da6d9502df2f4270d3409a77517c2b77caaed01cda",
+   "path": "assets/ui/summer/standing-white_hoodie.693a2bd4.webp",
+   "bytes": 101222,
+   "sha256": "693a2bd4c6b4792a68604e938bb77926327a9baa9df51d9e6f5398f1059ee4c0",
    "w": 832,
    "h": 1216
   },
   "summer/standing/white_mohair": {
-   "path": "assets/ui/summer/standing-white_mohair.97fb53a6.webp",
-   "bytes": 108948,
-   "sha256": "97fb53a6d4b7576a120b1060f7ae19f235db2ece0586b95963d9a2875c63e7bd",
+   "path": "assets/ui/summer/standing-white_mohair.4eea25ae.webp",
+   "bytes": 115714,
+   "sha256": "4eea25ae5440add486064a08d6a984484a70056fc7119fd64b9240a71d2b3991",
    "w": 832,
    "h": 1216
   }

@@ -16,6 +16,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASES = ['https://adirm007.github.io/reader/', 'https://raw.githubusercontent.com/Adirm007/reader/main/',
          'https://cdn.jsdelivr.net/gh/Adirm007/reader@main/']
 PLACEHOLDER = '<!--DREAM_LETTER-->'
+EXPR_PLACEHOLDER = '<!--DREAM_EXPR-->'
+# 来信正则，与 source/expr-catalog.js（ReaderExprCatalog.source）和脚本版轻信相同：$1 是表情序号（旧信为空，按 1 显示），
+# $2 是信件正文；兼容旧版无序号的 <dream>、= 两侧空格与漏写斜杠的闭合标签。tests/expression-sprites.test.mjs 核对几处一致。
+DREAM_FIND_REGEX = r'/<dream(?:\s*=\s*(\d{1,3}))?\s*>「?((?:[^<]|<(?!\/?dream\b))*?)」?(?:<\/dream>|<dream>)/gi'
 
 
 def install_profile_cache(src):
@@ -95,11 +99,14 @@ def split_render(html):
     if not m:
         raise SystemExit('完整版结构与预期不符：需要 head 内唯一 <style> 与 body 末尾唯一 <script>')
     css, body, js = m.group('css'), m.group('body'), m.group('js')
-    if body.count('$1') != 1:
-        raise SystemExit('正文中应恰好有一个 $1 占位')
     if '</script' in js or '<script' in body:
         raise SystemExit('出现额外 <script>，无法安全拆分')
-    return css, body.replace('$1', PLACEHOLDER), js
+    if body.count('$1') == 1 and body.count('$2') == 1:
+        return css, body.replace('$2', PLACEHOLDER).replace('$1', EXPR_PLACEHOLDER), js
+    if body.count('$1') == 1 and '$2' not in body:
+        # 表情差分之前的完整版只有一个捕获组（正文）；外链正文没有表情插槽，信件按 1 号显示。
+        return css, body.replace('$1', PLACEHOLDER), js
+    raise SystemExit('正文中应恰好各有一个 $1（表情序号）与 $2（信件正文）占位')
 
 
 def write_asset(name, ext, text):
@@ -123,9 +130,17 @@ def main():
     if os.path.normcase(os.path.abspath(sys.argv[1])) == os.path.normcase(canonical) and os.path.isfile(os.path.join(ROOT, 'source', 'legacy-reader.js')):
         def source(name):
             return open(os.path.join(ROOT, 'source', name), encoding='utf-8').read()
+        body = source('legacy-body.html')
+        if body.count(PLACEHOLDER) != 1 or body.count(EXPR_PLACEHOLDER) != 1:
+            raise SystemExit('legacy-body.html 需要恰好一个正文插槽与一个表情插槽')
+        catalog = source('expr-catalog.js').strip()
+        if '</script' in catalog.lower() or re.search(r'\$(?:\d|<)|\{\{|<user>|<(?:bot|char)>', catalog, re.I):
+            raise SystemExit('expr-catalog.js 含有脚本结束标签、正则替换记号或酒馆宏')
+        # 完整版与外链版用同一条来信正则：$1 表情序号写到根节点 data-dream-expr，$2 正文。
+        src['findRegex'] = DREAM_FIND_REGEX
         src['replaceString'] = ('```html\n<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><style>'
-                                + source('legacy-reader.css') + '</style></head><body>' + source('legacy-body.html').replace(PLACEHOLDER, '$1')
-                                + '<script>' + source('booksea-album.js')
+                                + source('legacy-reader.css') + '</style></head><body>' + body.replace(PLACEHOLDER, '$2').replace(EXPR_PLACEHOLDER, '$1')
+                                + '<script>' + catalog + '\n;' + source('booksea-album.js')
                                 + ('\n;' + source('core-manager.js') if os.path.isfile(os.path.join(ROOT, 'source', 'core-manager.js')) else '')
                                 + ('\n;' + source('extra-settings.js') if os.path.isfile(os.path.join(ROOT, 'source', 'extra-settings.js')) else '')
                                 + '\n;' + source('legacy-reader.js')
@@ -154,6 +169,8 @@ def main():
     regex = dict(src)
     regex['id'] = 'b1c5a3f2-1007-4e0a-9d7e-5a1e0c0d1007'
     regex['scriptName'] = '读者对话渲染-外链版'
+    # 加载器固定按 $1 表情序号、$2 正文取值（tools/loader.html），与输入的完整版用哪一版正则无关。
+    regex['findRegex'] = DREAM_FIND_REGEX
     regex['replaceString'] = '```html\n' + loader + '\n```'
     os.makedirs(os.path.join(ROOT, 'regex'), exist_ok=True)
     with open(os.path.join(ROOT, 'regex', '读者对话渲染-外链版.json'), 'w', encoding='utf-8', newline='\n') as f:

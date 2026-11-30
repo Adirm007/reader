@@ -45,7 +45,7 @@ const forbidden=name=>()=>{__calls.push({kind:name});throw Error('unexpected '+n
 window.mountLight=rule=>new Promise(resolve=>{
   const mes=document.createElement('div');mes.className='mes';mes.setAttribute('mesid','0');
   const frame=document.createElement('iframe');frame.addEventListener('load',()=>resolve(),{once:true});
-  frame.srcdoc=rule.replace_string.replace(/^\x60\x60\x60html\\n/,'').replace(/\\n\x60\x60\x60$/,'').replace('$1','已确认更新的来信');mes.append(frame);document.getElementById('chat').append(mes);
+  frame.srcdoc=rule.replace_string.replace(/^\x60\x60\x60html\\n/,'').replace(/\\n\x60\x60\x60$/,'').replace(rule.replace_string.includes('$2')?'$2':'$1','已确认更新的来信').replace('$1','');mes.append(frame);document.getElementById('chat').append(mes);
 });
 window.TavernHelper={getTavernHelperVersion:()=> '4.11.3',getVariables:o=>o?.type==='chat'?__ctx.chatMetadata.variables:__data,updateVariablesWith:async fn=>{__data=fn(__data);},insertOrAssignVariables:async()=>{},getLastMessageId:()=>0,getCharWorldbookNames:()=>({primary:null,additional:[]}),getWorldbook:()=>[],getTavernRegexes:option=>clone(rawRules(option)).map(normalize),replaceTavernRegexes:async(rules,option)=>{__calls.push({kind:'regex-write'});rawRules(option).splice(0,Infinity,...rules.map(denormalize));await Promise.all([mountLight(rules[0]),mountLight(rules[0])]);},getScriptTrees:forbidden('script-read'),updateScriptTreesWith:forbidden('script-write'),updateWorldbookWith:forbidden('worldbook-write'),createWorldbookEntries:forbidden('worldbook-create')};
 window.tavern_events=Object.fromEntries(['CHAT_CHANGED','MESSAGE_RECEIVED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','GENERATION_ENDED','GENERATION_AFTER_COMMANDS'].map(key=>[key,key]));

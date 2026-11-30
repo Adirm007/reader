@@ -21,7 +21,7 @@ window.__ctx.eventTypes=window.tavern_events;window.__ctx.eventSource={makeFirst
 
 test('persistent runtime survives letter redraw, stops resources, and isolates chat switches in Chromium', { skip: !chromium || !existsSync(chrome), timeout: 60000 }, async () => {
   const { rules, runtime } = await build();
-  const letterHtml = rules[0].replaceString.replace(/^```html\n/, '').replace(/\n```$/, '').replace('$1', '你好，这是一封测试来信。');
+  const letterHtml = rules[0].replaceString.replace(/^```html\n/, '').replace(/\n```$/, '').replace('$2', '你好，这是一封测试来信。').replace('$1', '');
   const server = createServer((request, response) => {
     response.setHeader('Content-Type', request.url === '/runtime.js' ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8');
     response.end(request.url === '/runtime.js' ? runtime : request.url === '/letter' ? letterHtml : fixture);

@@ -33,7 +33,7 @@ test('the legacy frontend switch restores all three complete themes and returns 
   const server = createServer((request, response) => {
     const url = new URL(request.url, 'http://reader.test');
     response.setHeader('Content-Type', url.pathname === '/runtime.js' ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8');
-    response.end(url.pathname === '/runtime.js' ? runtime : url.pathname === '/letter' ? letter.replace('$1', letterBody) : fixture);
+    response.end(url.pathname === '/runtime.js' ? runtime : url.pathname === '/letter' ? letter.replace('$2', letterBody).replace('$1', '') : fixture);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;

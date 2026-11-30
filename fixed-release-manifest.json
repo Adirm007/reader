@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "dream-reader-render-fixed",
-  "version": "2026.11.25.1",
+  "version": "2026.11.30.1",
   "license": "LICENSE",
   "files": {
     "reader.css": {
@@ -10,24 +10,24 @@
       "sha256": "35758e4ba8beece01c754bd4fdfcd1d5f70e06e4d05b3d65c3d8caa52b5d6eeb"
     },
     "reader-body.html": {
-      "path": "dist/reader-body.8197775e596d.html",
-      "bytes": 17223,
-      "sha256": "8197775e596d03a57b7488289efff07e8992398643ef4dff6cddc089d2942d5d"
+      "path": "dist/reader-body.9b0d54a45791.html",
+      "bytes": 17259,
+      "sha256": "9b0d54a457915633a9edcf3265e5065b464a832d8140940d8bee123a5c41e16b"
     },
     "reader.js": {
-      "path": "dist/reader.094a311f363c.js",
-      "bytes": 1446105,
-      "sha256": "094a311f363c4892126a4f4a8b48f335d7a4ad2ca5a43cdc61625ea84936e3f3"
+      "path": "dist/reader.1b54ab9eb450.js",
+      "bytes": 1458223,
+      "sha256": "1b54ab9eb450cef4684bd4ed4d0991b9ea6c36e9feaf7f37ee646118f370b6c8"
     },
     "reader-runtime.js": {
       "path": "dist/reader-runtime.js",
-      "bytes": 1749219,
-      "sha256": "2443bf0ac3209dfc114e431c6362e70fb4e177b74adb407fdef001cbd18c1618"
+      "bytes": 1768997,
+      "sha256": "610006404da367d26aaea18fce03b58a342f04c9e5d104133f5bbdeedad72981"
     },
     "reader-letter.json": {
       "path": "regex/读者对话渲染-脚本版.json",
-      "bytes": 169258,
-      "sha256": "c0085460c3fe8ba22ffd17c7c44479c53c546c4e8c72404dbf8143e5601f7cf9"
+      "bytes": 174717,
+      "sha256": "404f2cb2dfbfba13e12d7efdeb274a1408e4c14a977da19805c1e880718f3929"
     }
   },
   "installMode": "script",
@@ -902,10 +902,20 @@
       "bytes": 2057083,
       "sha256": "c5c23a1a624c2e742ed8250ebf55174151f6353e3fdc09ecd6fce248a84bf0e3"
     },
+    "gallery/index.json": {
+      "path": "gallery/index.json",
+      "bytes": 7373,
+      "sha256": "71c9468765ebb422934b92550adac5a9503b0badd708fddbde297d033d854777"
+    },
     "gallery/INKWELL ASCENT.png": {
       "path": "gallery/INKWELL ASCENT.png",
       "bytes": 1663627,
       "sha256": "95438a4d27e08288d11d33d97a96ac0ab4aa98bdaee4ac12a901b715a3894d61"
+    },
+    "gallery/joker.png": {
+      "path": "gallery/joker.png",
+      "bytes": 1662244,
+      "sha256": "a1b96db50eaf5c96459ad866b317ea2056d0a3ce2583ac0d01684911f244ee9f"
     },
     "gallery/KEY TURN.png": {
       "path": "gallery/KEY TURN.png",
@@ -916,6 +926,11 @@
       "path": "gallery/KOI GATE.png",
       "bytes": 1651660,
       "sha256": "cd78a5e719b47209e9640d8df7ac46cdf4a69eb9830667fa8b07edd4ab97426c"
+    },
+    "gallery/links.txt": {
+      "path": "gallery/links.txt",
+      "bytes": 208,
+      "sha256": "3ac52658a8d7847e2d6129004aec183ec1d98fc1951eb61b4d46ad9f542d77d5"
     },
     "gallery/LOOP.png": {
       "path": "gallery/LOOP.png",
@@ -996,21 +1011,6 @@
       "path": "gallery/T.png",
       "bytes": 1753810,
       "sha256": "9822d2081d539b87b7322f5f6a304ac3a40ba8053b7d4f58766cf357dd05b2f4"
-    },
-    "gallery/index.json": {
-      "path": "gallery/index.json",
-      "bytes": 7373,
-      "sha256": "71c9468765ebb422934b92550adac5a9503b0badd708fddbde297d033d854777"
-    },
-    "gallery/joker.png": {
-      "path": "gallery/joker.png",
-      "bytes": 1662244,
-      "sha256": "a1b96db50eaf5c96459ad866b317ea2056d0a3ce2583ac0d01684911f244ee9f"
-    },
-    "gallery/links.txt": {
-      "path": "gallery/links.txt",
-      "bytes": 208,
-      "sha256": "3ac52658a8d7847e2d6129004aec183ec1d98fc1951eb61b4d46ad9f542d77d5"
     },
     "gallery/♠J.png": {
       "path": "gallery/♠J.png",
@@ -1502,25 +1502,20 @@
       "bytes": 1766003,
       "sha256": "9021ef7df30a8024d871e4bfec78a7d5321db3db0725452b52ad003161fecd87"
     },
-    "personas/README.md": {
-      "path": "personas/README.md",
-      "bytes": 1279,
-      "sha256": "db1eb1b239b1cce25edf720b5fb9ca0f10d0eabaf631d65d7e0962f326b60b70"
-    },
     "personas/index.json": {
       "path": "personas/index.json",
       "bytes": 513,
       "sha256": "e3c7dfad02919881f2c31fe435655af2db3092114b24ba30b09c58474247bc65"
     },
+    "personas/README.md": {
+      "path": "personas/README.md",
+      "bytes": 1279,
+      "sha256": "db1eb1b239b1cce25edf720b5fb9ca0f10d0eabaf631d65d7e0962f326b60b70"
+    },
     "personas/缀诗的少女.json": {
       "path": "personas/缀诗的少女.json",
       "bytes": 5946,
       "sha256": "46d3568dac97f4a86629a75aa726b8c93136e1ec0e3da1c76399c5b106ce142c"
-    },
-    "worldbook/README.md": {
-      "path": "worldbook/README.md",
-      "bytes": 1544,
-      "sha256": "590bff840d9de2f6299b0b4195e425e3f8b2d6facff740e28371e58f9ad4c7a3"
     },
     "worldbook/entries.json": {
       "path": "worldbook/entries.json",
@@ -1529,18 +1524,23 @@
     },
     "worldbook/manifest.json": {
       "path": "worldbook/manifest.json",
-      "bytes": 3521,
-      "sha256": "29f712d95eb1f25042b819e7416b49a3d8ec0b89e8ef7717a17292a9261d694d"
+      "bytes": 4535,
+      "sha256": "c4cb28af90d2f29fe8a3fca52ccdc51439bf2449ea0e36e44139ec91cb124dd4"
     },
     "worldbook/notes.txt": {
       "path": "worldbook/notes.txt",
-      "bytes": 2036,
-      "sha256": "37781ed1d6e30e31826e0aa4e98afe956e6f7d1cf3187f4f3ca3f1e9deb5a809"
+      "bytes": 3045,
+      "sha256": "48a89b754a3f57cc2a7fed7a09c38a6cdb1396a11dd99766964cd62758854fb4"
+    },
+    "worldbook/README.md": {
+      "path": "worldbook/README.md",
+      "bytes": 1544,
+      "sha256": "590bff840d9de2f6299b0b4195e425e3f8b2d6facff740e28371e58f9ad4c7a3"
     },
     "worldbook/读者核心本体.txt": {
       "path": "worldbook/读者核心本体.txt",
-      "bytes": 339564,
-      "sha256": "5be74500c82da75dd3c3c9be34d71008a4e751d3b6c48ff7b541dfc6b6c63da8"
+      "bytes": 344080,
+      "sha256": "5bfdaa68cff2f7bda38ea225d3d90f2e70f666e2c860fbb9d79e3892ba5fff86"
     },
     "vendor/reader-art/cafe-default.bac5af7884aa.png": {
       "path": "vendor/reader-art/cafe-default.bac5af7884aa.png",

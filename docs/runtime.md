@@ -110,6 +110,18 @@ python tools/build_release.py source/读者对话渲染.json
 
 `gacha/tests/gacha.test.ts` 覆盖概率与大小保底、唯一、经济（回收换不回本）、资料库映射、小池规划/解析/截断/补足、资料直出、混池与唯一角色、世界观物品生成细则、大保底兑换与退回、换大池扣点、回收与读者端口；`tests/gacha.test.mjs` 用真实 `ReaderTransactions` 检查扣点入包、角色书页与兑换回执、换大池、回收与聊天切换，并核对大厅入口与完整版构建；`tests/gacha.browser.test.mjs` 在 Chromium 运行实际构建，从大厅打开面板直到换大池、十连写入与回收。
 
+## 表情差分
+
+来信写成 `<dream=序号>正文</dream>`（规格见 [expression-sprites-plan.md](expression-sprites-plan.md)）。序号 1–47 全局唯一并写进聊天记录，1 是平静，即各形象的基准立绘与头像；旧版 `<dream>`、越界或非数字的序号都按 1 显示。
+
+- 目录：`source/expr-catalog.js`（`window.ReaderExprCatalog`）是唯一的序号表、正则与解析（`EXPR_KEYS`、`normalizeExprId`、`extractLastExprFromText`、`latestFromChat`）。构建时原样内联进控制器、`core-runtime.mjs`、轻信与完整版；`tools/export_expr_assets.py` 也从这里读 Key。
+- 正则：脚本版、外链版、固定版、完整版用同一条 findRegex，`$1` 是序号、`$2` 是正文。三份信件模板的根节点带 `data-dream-expr="<!--DREAM_EXPR-->"`，外链与固定加载器同时替换两个占位。
+- 每封信：轻信读自己根节点的序号，登记与 `read()` 都带 `expr`；头像取 `settings.avatarFor(expr)`，图未到或缺图时是基准头像，自定义人格配了头像链接时一律用它。悬浮读信的每页带各自的 `expr`，翻页时签名旁的小头像跟着换。
+- 大厅：`ReaderCore.getLatestExpression()` 取最新楼层最后一封信；最新楼层是用户消息、无信回复或信还没挂上时，从聊天末尾往前找最近一条非用户消息的最后一封信；整场没有信时为 1。`notifyLetters()`（每次收发、编辑、换候选、删楼、切聊天都会走到）随后调用 `ReaderController.refreshLobbyArt()`，打开着的大厅当场换图。
+- 资源：基准图仍在 `ui/assets.json`；差分图在 `assets/ui/expr/{theme}/{appearance}/{standing,avatar}/NNN_key.<sha8>.webp`，每套形象一份 `manifest.json`，按需拉取、内存缓存、并发共用一次请求，不进 `ui/assets.json` 也不打包进主仓 Git（已加入 `.gitignore`）。来源依次为 `ReaderCoreConfig.exprAssetBase`（字符串或数组）、预览的 `uiAssetBase`、`EXPR_BASES`（`ui/src/core/assets.ts`，默认优先 Cloudflare Pages `https://reader-expr.pages.dev/`，其次回退 GitHub Pages 与 raw，不用 jsDelivr）。清单缺失、缺项或图片加载失败时显示基准图，不会出现破图。老版前端的 `getStandingArtUrl(expr)` / `getAvatarUrl(expr)` 走同一个加载器。
+- 世界书：只有当前可见的正则里有认得序号的来信正则时才要求模型写序号，否则仍写 `<dream>`，避免只更新了世界书时带序号的标签原样露在正文里。所有人格与黑幕各阶段共用精简 1–47 表情序号表，无剧透且节省上下文 token。
+- 工具：`python tools/build_expr_avatars.py` 由差分立绘裁出头肩并叠到主题信件底板上（优先读形象目录的 `face.json`），`python tools/export_expr_assets.py` 改成带哈希的文件名并写清单（`--check` 只检查），`node tools/deploy_expr_pages.mjs` 自动校验、生成 `_headers`（全站 CORS + 带哈希图片 1 年不可变强缓存 + manifest 5 分钟缓存）并通过 Cloudflare Pages 增量部署到 `reader-expr.pages.dev`。没有差分图时导出工具直接跳过。
+
 ## 宿主接口
 
 `window.ReaderCore` 提供 `open('lobby')`、`close()`、`openBooksea(action)`、`setAudioFocus('reader'|'booksea')`、`ready` 和 `stop()`。控制器内的 `window.ReaderGacha` 提供 `open(host)`、`close()`、`isOpen()`、`price()`（换大池、单抽、十连的命运点数）与 `dispose()`，由大厅的命运抽卡调用。轻信通过 `registerLetter()` 登记展示，不写 MVU。`openBooksea` 支持 `maze/narrative/descend/leave`，供书海标签打开同一游玩实例。开发联调可用 `window.ReaderCoreConfig.bookseaBase` 指定书海资源根。

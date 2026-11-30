@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><style>html,body{margin:0;padding:0;background:transparent}#dream-loader{font:14px/1.75 KaiTi,楷体,"Noto Serif SC",serif;color:#c59d5f;background:#18100d;border:1px solid rgba(197,157,95,.4);border-radius:8px;padding:14px 18px;margin:4px}#dream-loader-letter{white-space:pre-wrap;color:#eadbc0;margin-top:8px}#dream-loader button{margin-top:10px;background:#2d1f15;color:#e2c48f;border:1px solid #c59d5f;border-radius:5px;padding:6px 14px;font:inherit;cursor:pointer}</style></head><body><template id="dream-letter-src">$1</template><template id="dream-macro-user">{{user}}</template><template id="dream-macro-char">{{char}}</template><div id="dream-loader"><div id="dream-loader-status" role="status">信笺正在展开……</div><div id="dream-loader-letter" hidden></div><button id="dream-loader-retry" type="button" hidden>再试一次</button></div><script>(()=>{
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><style>html,body{margin:0;padding:0;background:transparent}#dream-loader{font:14px/1.75 KaiTi,楷体,"Noto Serif SC",serif;color:#c59d5f;background:#18100d;border:1px solid rgba(197,157,95,.4);border-radius:8px;padding:14px 18px;margin:4px}#dream-loader-letter{white-space:pre-wrap;color:#eadbc0;margin-top:8px}#dream-loader button{margin-top:10px;background:#2d1f15;color:#e2c48f;border:1px solid #c59d5f;border-radius:5px;padding:6px 14px;font:inherit;cursor:pointer}</style></head><body><template id="dream-letter-src">$2</template><template id="dream-letter-expr">$1</template><template id="dream-macro-user">{{user}}</template><template id="dream-macro-char">{{char}}</template><div id="dream-loader"><div id="dream-loader-status" role="status">信笺正在展开……</div><div id="dream-loader-letter" hidden></div><button id="dream-loader-retry" type="button" hidden>再试一次</button></div><script>(()=>{
  'use strict';
  __FIXED_RELEASE_CLIENT__
  const VERSION=__FIXED_VERSION__;
  const EMBEDDED=__FIXED_CONFIG__;
  let PIN=EMBEDDED,BASES;
  const prefix=()=> 'https://reader-cache.invalid/fixed/'+PIN.repository+'/'+PIN.version+'/'+PIN.manifestSha256+'/';
- const PLACEHOLDER='<!--DREAM_LETTER-->';
+ const PLACEHOLDER='<!--DREAM_LETTER-->',EXPR_PLACEHOLDER='<!--DREAM_EXPR-->';
  const $=id=>document.getElementById(id),status=$('dream-loader-status'),retry=$('dream-loader-retry'),plain=$('dream-loader-letter');let busy=false;
  const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
  const openCache=async()=>{try{return window.caches?await caches.open('dream-reader-fixed-v1'):null;}catch(e){return null;}};
@@ -27,11 +27,11 @@
    const cache=await openCache(),manifestBytes=await fixedFile('fixed-release-manifest.json',PIN.manifestSha256,undefined,cache),m=JSON.parse(decode(manifestBytes));
    if(!valid(m))throw Error('固定版本清单无效或版本号不符');
    const values=await Promise.all(['reader.css','reader-body.html','reader.js'].map(async k=>{const f=m.files[k];return decode(await fixedFile(f.path,f.sha256,f.bytes,cache));}));
-   const [css,body,js]=values.map(macros),letter=$('dream-letter-src').innerHTML;
+   const [css,body,js]=values.map(macros),letter=$('dream-letter-src').innerHTML,expr=(($('dream-letter-expr')||{}).innerHTML||'').replace(/[^0-9]/g,'').slice(0,3);
    window.DREAM_READER_FIXED=Object.freeze(Object.assign({},PIN,{bases:BASES,manifest:m}));
    window.DREAM_READER_RELEASE={version:PIN.version,base:BASES[0],fixed:true,sourceCommit:PIN.sourceCommit,manifestSha256:PIN.manifestSha256};
    const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
-   document.body.innerHTML=body.split(PLACEHOLDER).join(letter);
+   document.body.innerHTML=body.split(EXPR_PLACEHOLDER).join(expr).split(PLACEHOLDER).join(letter);
    const s=document.createElement('script');s.text=js+'\n//# sourceURL=dream-reader-fixed-'+PIN.version+'.js';document.body.appendChild(s);
   }catch(e){
    status.textContent='信笺暂时没能展开（'+(e&&e.message||e)+'），以下为信件原文：';

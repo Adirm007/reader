@@ -24,7 +24,7 @@ test('one existing envelope follows inline, float and hide settings and only rea
  const {runtime,rules}=await build(),letter=rules[0].replaceString.replace(/^```html\n/,'').replace(/\n```$/,'');
  const server=createServer((request,response)=>{
   const url=new URL(request.url,'http://reader.test');response.setHeader('Content-Type',url.pathname==='/runtime.js'?'text/javascript; charset=utf-8':'text/html; charset=utf-8');
-  response.end(url.pathname==='/runtime.js'?runtime:url.pathname==='/letter'?letter.replace('$1',url.searchParams.get('text')||'测试来信'):fixture);
+  response.end(url.pathname==='/runtime.js'?runtime:url.pathname==='/letter'?letter.replace('$2',url.searchParams.get('text')||'测试来信').replace('$1',url.searchParams.get('expr')||''):fixture);
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({executablePath:chrome,headless:true}),page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];

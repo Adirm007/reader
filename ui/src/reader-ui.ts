@@ -3,7 +3,8 @@
  * renderer used, so the existing dlbClick chain performs all actions, prices and state changes. The
  * switch layer (source/reader-ui-switch.js) decides when this layer draws and feeds it the state. */
 import type { Fragments, Hooks, LobbyState, Theme, ThemeKit } from './core/types';
-import { hydrate, hydrateHover, load, has, urls } from './core/assets';
+import { hydrate, hydrateHover, load, has, urls, loadExprAsset, loadExprManifest, exprArt, exprBases } from './core/assets';
+import { exprFor } from './core/expr';
 import { fontFaceCss } from './core/fonts';
 import { esc, nameOf, priceOf, bookText, setText, each, pad2 } from './core/dom';
 import baseCss from './base.css';
@@ -14,7 +15,7 @@ import { cafe } from './themes/cafe/kit';
 import { summer } from './themes/summer/kit';
 import { ink } from './themes/ink/kit';
 
-export const READER_UI_VERSION = '4.1.0';
+export const READER_UI_VERSION = '4.2.0';
 const PAGES = ['persona', 'tuning', 'decouple', 'template', 'eggs'];
 
 const KITS: Record<Theme, ThemeKit> = { cafe, summer, ink };
@@ -100,21 +101,37 @@ function syncAll(root: Root, kind: string, s: LobbyState): void {
     setText(root, '[data-u4-books]', bookText(s.books));
   }
   if (kind === 'all') {
+    syncHer(root, s);
     each(root, '[data-dlb="eggdisplay"]', el => el.classList.toggle('on', s.eggs?.display === '悬浮'));
     each(root, '.q-sw', el => el.setAttribute('aria-pressed', String(el.classList.contains('on'))));
   }
   kitOf(root.__u4?.theme).sync?.(root, kind, s);
 }
 
-/** The standing art is drawn once with the skeleton; after a new appearance was picked, swap it in place. */
+/** The standing art follows (theme, outfit, expression): the outfit's base art for expression 1, otherwise the
+ *  expression sprite from the outfit's manifest. It is swapped in place only once the new image has loaded, so the
+ *  previous one stays until then; a missing sprite keeps the base art. hydrate() leaves these images to this function. */
 function syncHer(root: Root, s: LobbyState): void {
-  const t = root.__u4?.theme || 'cafe', want = `${t}/standing/${s.appearance.id}`;
+  const t = root.__u4?.theme || 'cafe', app = s.appearance.id, want = `${t}/standing/${app}`;
+  const expr = exprFor(s.expression?.id, app), tag = String(expr);
   each(root, '[data-u4-her]', el => {
-    if (el.getAttribute('data-u4-img') === want) return;
-    el.classList.remove('is-in', 'is-missing');
-    el.removeAttribute('data-u4-pending');
-    el.setAttribute('data-u4-img', want);
-    el.setAttribute('data-u4-fallback', s.standing || '');
+    if (el.getAttribute('data-u4-img') !== want) {
+      el.classList.remove('is-in', 'is-missing');
+      el.removeAttribute('data-u4-pending');
+      el.removeAttribute('data-u4-expr');
+      el.setAttribute('data-u4-img', want);
+      el.setAttribute('data-u4-fallback', s.standing || '');
+    }
+    if (el.getAttribute('data-u4-expr') === tag) return;
+    el.setAttribute('data-u4-expr', tag);
+    void loadExprAsset(t, app, 'standing', expr, el.getAttribute('data-u4-fallback') || undefined).then(url => {
+      if (!el.isConnected || el.getAttribute('data-u4-expr') !== tag || el.getAttribute('data-u4-img') !== want) return;
+      if (!url) { if (!el.classList.contains('is-in')) el.classList.add('is-missing'); return; }
+      const img = el as HTMLImageElement;
+      if (img.getAttribute('src') !== url) img.src = url;
+      el.classList.remove('is-missing');
+      el.classList.add('is-in');
+    });
   });
 }
 
@@ -219,6 +236,7 @@ export function createReaderUI() {
       const root = rootOf(ov);
       if (!root?.__u4) return;
       if (kind === 'clock') { syncClock(root); return; }
+      if (kind === 'her') { syncHer(root, s || root.__u4.hooks.state()); return; }
       syncAll(root, kind, s || root.__u4.hooks.state());
     },
 
@@ -305,18 +323,37 @@ export function createReaderUI() {
       return { art: this.letterArt(theme, appearance, refresh), css: fontFaceCss(themeOf(theme)) };
     },
 
-    /** Fate cards share the lobby's manifest and preferred image source, including the current outfit. */
-    gachaArt(theme: string, appearance: string): { figure?: string; backdrop?: string } {
+    /** Fate cards share the lobby's manifest and preferred image source, including the current outfit and, when it
+     *  has already loaded, the lobby's current expression. */
+    gachaArt(theme: string, appearance: string, exprId = 1): { figure?: string; backdrop?: string } {
       const t = themeOf(theme);
-      const art = (kind: string) => {
+      const art = (kind: 'standing' | 'avatar') => {
         const wanted = `${t}/${kind}/${appearance}`;
-        return urls(has(wanted) ? wanted : `${t}/${kind}/default`)[0];
+        return exprArt(t, appearance, kind, exprId) || urls(has(wanted) ? wanted : `${t}/${kind}/default`)[0];
       };
       return { figure: art('standing'), backdrop: art('avatar') };
     },
 
-    /** Art for the light letters; filled in asynchronously, returns what has already loaded. */
-    letterArt(theme: string, appearance: string, refresh?: () => void): Record<string, string> {
+    /** One letter's portrait: its own expression's avatar once loaded, else the outfit's base avatar ('' until loaded). */
+    letterAvatar(theme: string, appearance: string, exprId: number, refresh?: () => void): string {
+      return this.letterArt(theme, appearance, refresh, exprId).avatar || '';
+    },
+
+    /** Loaded expression art for the legacy getters (getAvatarUrl / getStandingArtUrl), '' until then or when missing. */
+    exprArt(theme: string, appearance: string, kind: 'standing' | 'avatar', exprId: number, refresh?: () => void): string {
+      return exprArt(themeOf(theme), appearance, kind === 'standing' ? 'standing' : 'avatar', exprId, refresh);
+    },
+
+    /** Expression loaders (plan 6.4), for the switch layer, previews and tests. */
+    loadExprAsset(theme: string, appearance: string, kind: 'standing' | 'avatar', exprId: number, fallbackUrl?: string): Promise<string | null> {
+      return loadExprAsset(themeOf(theme), appearance, kind, exprId, fallbackUrl);
+    },
+    loadExprManifest(theme: string, appearance: string) { return loadExprManifest(themeOf(theme), appearance); },
+    exprBases(): string[] { return exprBases().slice(); },
+
+    /** Art for the light letters; filled in asynchronously, returns what has already loaded. With an expression the
+     *  avatar is that expression's portrait once it has loaded (the base avatar until then, or when it is missing). */
+    letterArt(theme: string, appearance: string, refresh?: () => void, exprId = 1): Record<string, string> {
       const t = themeOf(theme), out: Record<string, string> = {};
       const wanted: Record<string, string> = { scene: `${t}/letter-scene`, paper: `${t}/letter-paper`, avatar: `${t}/avatar/${appearance}` };
       if (!has(wanted.avatar!)) wanted.avatar = `${t}/avatar/default`;
@@ -328,6 +365,10 @@ export function createReaderUI() {
           letterCache.set(id, null);
           void load(id).then(url => { if (url) { letterCache.set(id, url); refresh?.(); } });
         }
+      }
+      if (exprFor(exprId, appearance) > 1) {
+        const face = exprArt(t, appearance, 'avatar', exprId, refresh);
+        if (face) out.avatar = face;
       }
       return out;
     },

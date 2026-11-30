@@ -2,3 +2,5 @@ node_modules/
 .runtime/
 exports/
 __pycache__/
+# 表情差分图体量大（300–450 MB），由独立图床（Cloudflare Pages: reader-expr）托管，不入主仓 Git
+assets/ui/expr/

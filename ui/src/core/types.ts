@@ -12,6 +12,8 @@ export interface LobbyState {
   dailyOpts: DailyOpt[];
   persona: { id: string; label: string };
   appearance: { id: string; label: string };
+  /** The lobby portrait's expression: the newest letter's dream=序号 (1–47, 1 = calm/base art) and its asset key. */
+  expression: { id: number; key: string };
   /** User address; empty means the default form of address. */
   address: string;
   /** Extra settings summary label. */

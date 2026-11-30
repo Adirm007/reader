@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "dream-reader-render",
-  "version": "2026.11.25.1",
+  "version": "2026.11.30.1",
   "license": "LICENSE",
   "files": {
     "reader.css": {
@@ -10,24 +10,24 @@
       "sha256": "35758e4ba8beece01c754bd4fdfcd1d5f70e06e4d05b3d65c3d8caa52b5d6eeb"
     },
     "reader-body.html": {
-      "path": "dist/reader-body.8197775e596d.html",
-      "bytes": 17223,
-      "sha256": "8197775e596d03a57b7488289efff07e8992398643ef4dff6cddc089d2942d5d"
+      "path": "dist/reader-body.9b0d54a45791.html",
+      "bytes": 17259,
+      "sha256": "9b0d54a457915633a9edcf3265e5065b464a832d8140940d8bee123a5c41e16b"
     },
     "reader.js": {
-      "path": "dist/reader.094a311f363c.js",
-      "bytes": 1446105,
-      "sha256": "094a311f363c4892126a4f4a8b48f335d7a4ad2ca5a43cdc61625ea84936e3f3"
+      "path": "dist/reader.1b54ab9eb450.js",
+      "bytes": 1458223,
+      "sha256": "1b54ab9eb450cef4684bd4ed4d0991b9ea6c36e9feaf7f37ee646118f370b6c8"
     },
     "reader-runtime.js": {
       "path": "dist/reader-runtime.js",
-      "bytes": 1749219,
-      "sha256": "2443bf0ac3209dfc114e431c6362e70fb4e177b74adb407fdef001cbd18c1618"
+      "bytes": 1768997,
+      "sha256": "610006404da367d26aaea18fce03b58a342f04c9e5d104133f5bbdeedad72981"
     },
     "reader-letter.json": {
       "path": "regex/读者对话渲染-脚本版.json",
-      "bytes": 169258,
-      "sha256": "c0085460c3fe8ba22ffd17c7c44479c53c546c4e8c72404dbf8143e5601f7cf9"
+      "bytes": 174717,
+      "sha256": "404f2cb2dfbfba13e12d7efdeb274a1408e4c14a977da19805c1e880718f3929"
     }
   }
 }

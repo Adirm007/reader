@@ -4,6 +4,7 @@
  * broken image; without any source the CSS placeholder stays. A preview can put its own base first
  * through ReaderCoreConfig.uiAssetBase on the host window. */
 import manifest from '../../assets.json';
+import { exprFor, exprMax } from './expr';
 
 export interface AssetEntry { path: string }
 /* The build ships only id -> sha8; paths follow tools/export_ui_assets.py: theme/a/b -> assets/ui/theme/a-b.<sha8>.webp,
@@ -21,8 +22,9 @@ let cachedBases: string[] | null = null;
 let preferred = 0;
 const loads = new Map<string, Promise<string | null>>();
 
-function hostConfig(): { uiAssetBase?: unknown } | undefined {
-  try { return (window.parent as unknown as { ReaderCoreConfig?: { uiAssetBase?: unknown } }).ReaderCoreConfig; } catch { return undefined; }
+interface HostConfig { uiAssetBase?: unknown; exprAssetBase?: unknown }
+function hostConfig(): HostConfig | undefined {
+  try { return (window.parent as unknown as { ReaderCoreConfig?: HostConfig }).ReaderCoreConfig; } catch { return undefined; }
 }
 
 export function bases(): string[] {
@@ -112,6 +114,9 @@ export function hydrate(root: ParentNode & Node): Promise<void> {
   const jobs: Promise<void>[] = [];
   let io: IntersectionObserver | null = null;
   root.querySelectorAll<HTMLElement>('[data-u4-img],[data-u4-bg]').forEach(el => {
+    // The standing portrait follows the expression and is loaded by syncHer (reader-ui.ts), never here: a late base
+    // image from this pass must not overwrite an expression that has already been drawn.
+    if (el.hasAttribute('data-u4-her')) return;
     if (el.classList.contains('is-in') || el.hasAttribute('data-u4-pending')) return;
     const rects = el.getClientRects();
     if (!rects.length) return;
@@ -138,4 +143,150 @@ export function hydrateHover(root: ParentNode, view: Window): void {
     const id = el.getAttribute('data-u4-hover') || '';
     void load(id).then(url => { if (url && el.isConnected) apply(el, url, 'img'); });
   });
+}
+
+/* ---------- Expression sprites (dream=序号, ids 2–47) ----------
+ * Id 1 is the base art above (ui/assets.json). The expression art is hundreds of MB in total, so neither its hashes
+ * nor its files are in ui/assets.json or this bundle: each outfit has one small manifest,
+ * assets/ui/expr/{theme}/{appearance}/manifest.json (tools/export_expr_assets.py), fetched on first use, kept in
+ * memory and shared by concurrent callers. Expression art is hosted on Cloudflare Pages (reader-expr.pages.dev) so
+ * the main repository stays well below GitHub Pages' 1 GB limit; GitHub Pages and raw stay behind as fallbacks and
+ * jsDelivr (50 MB cap) is not used. ReaderCoreConfig.exprAssetBase (a string or a list) goes first, then a preview's
+ * uiAssetBase, then EXPR_BASES. Anything missing or failing resolves to the base art, never to a broken image.
+ * Outfits get their art in batches; nothing here assumes a full set. */
+export const EXPR_BASES: readonly string[] = [
+  'https://reader-expr.pages.dev/',
+  'https://adirm007.github.io/reader/',
+  'https://raw.githubusercontent.com/Adirm007/reader/main/',
+];
+export type ExprKind = 'standing' | 'avatar';
+export interface ExprManifest { base: string; standing: Record<string, string>; avatar: Record<string, string> }
+
+const THEMES = ['cafe', 'summer', 'ink'];
+const OUTFIT = /^[a-z0-9_]{1,40}$/;
+const EXPR_FILE = /^(\d{3})_[a-z0-9_]+\.[0-9a-f]{8}\.webp$/;
+const RETRY_MS = 60000;
+let exprBaseList: string[] | null = null;
+const exprManifests = new Map<string, Promise<ExprManifest | null>>();
+const exprLoads = new Map<string, Promise<string | null>>();
+const exprReady = new Map<string, string | null>();
+const exprWaiters = new Map<string, Set<() => void>>();
+
+function outfitOf(appearance: string): string { return appearance === 'victoria2' ? 'victoria1' : appearance; }
+
+export function exprBases(): string[] {
+  if (exprBaseList) return exprBaseList;
+  const list: string[] = [];
+  const add = (value: unknown) => {
+    if (typeof value !== 'string' || !value) return;
+    const base = value.endsWith('/') ? value : value + '/';
+    if (list.indexOf(base) < 0) list.push(base);
+  };
+  const config = hostConfig();
+  const own = config?.exprAssetBase;
+  (Array.isArray(own) ? own : [own]).forEach(add);
+  add(config?.uiAssetBase);
+  EXPR_BASES.forEach(add);
+  return (exprBaseList = list);
+}
+
+function cleanManifest(raw: unknown, theme: string, appearance: string, base: string): ExprManifest | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const m = raw as Record<string, unknown>;
+  if (m.schema !== 1 || m.theme !== theme || m.appearance !== appearance) return null;
+  const max = exprMax();
+  const pick = (value: unknown): Record<string, string> => {
+    const out: Record<string, string> = {};
+    if (!value || typeof value !== 'object') return out;
+    for (const [key, file] of Object.entries(value as Record<string, unknown>)) {
+      const id = Number(key), hit = typeof file === 'string' ? EXPR_FILE.exec(file) : null;
+      if (Number.isInteger(id) && id >= 2 && id <= max && hit && Number(hit[1]) === id) out[String(id)] = file as string;
+    }
+    return out;
+  };
+  return { base, standing: pick(m.standing), avatar: pick(m.avatar) };
+}
+
+async function fetchJson(url: string): Promise<unknown> {
+  const control = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = control ? window.setTimeout(() => control.abort(), 9000) : 0;
+  try {
+    const response = await fetch(url, { credentials: 'omit', signal: control?.signal });
+    return response.ok ? await response.json() : null;
+  } finally { window.clearTimeout(timer); }
+}
+
+/** The outfit's expression manifest from the first source that has a valid one, or null (then only the base art). */
+export function loadExprManifest(theme: string, appearance: string): Promise<ExprManifest | null> {
+  const outfit = outfitOf(appearance), key = theme + '/' + outfit;
+  let pending = exprManifests.get(key);
+  if (pending) return pending;
+  pending = (async () => {
+    if (THEMES.indexOf(theme) < 0 || !OUTFIT.test(outfit) || typeof fetch !== 'function') return null;
+    for (const base of exprBases()) {
+      try {
+        const manifest = cleanManifest(await fetchJson(`${base}assets/ui/expr/${theme}/${outfit}/manifest.json`), theme, outfit, base);
+        if (manifest) return manifest;
+      } catch { /* next source */ }
+    }
+    return null;
+  })();
+  exprManifests.set(key, pending);
+  // A miss is retried after a while (a manifest may be published later; a network error may pass).
+  void pending.then(found => { if (!found) window.setTimeout(() => { if (exprManifests.get(key) === pending) exprManifests.delete(key); }, RETRY_MS); });
+  return pending;
+}
+
+/** The URL of one expression image once it has actually loaded, or null when the manifest has no entry or every source failed. */
+function exprOnly(theme: string, appearance: string, kind: ExprKind, id: number): Promise<string | null> {
+  const outfit = outfitOf(appearance), key = `${theme}/${outfit}/${kind}/${id}`;
+  let pending = exprLoads.get(key);
+  if (pending) return pending;
+  pending = (async () => {
+    const manifest = await loadExprManifest(theme, outfit);
+    const file = manifest?.[kind][String(id)];
+    if (!manifest || !file) return null;
+    const path = `assets/ui/expr/${theme}/${outfit}/${kind}/${file}`;
+    for (const base of [manifest.base, ...exprBases().filter(item => item !== manifest.base)]) {
+      if (await probe(base + path)) return base + path;
+    }
+    return null;
+  })();
+  exprLoads.set(key, pending);
+  void pending.then(url => {
+    exprReady.set(key, url);
+    const waiters = exprWaiters.get(key);
+    exprWaiters.delete(key);
+    if (url) waiters?.forEach(run => { try { run(); } catch { /* a closed letter */ } });
+    if (!url) window.setTimeout(() => { if (exprLoads.get(key) === pending) { exprLoads.delete(key); exprReady.delete(key); } }, RETRY_MS);
+  });
+  return pending;
+}
+
+/** Plan 6.4: expression 1 is the base art (load); 2–47 come from the outfit's manifest and fall back to the base art. */
+export function loadExprAsset(theme: string, appearance: string, kind: ExprKind, exprId: number, fallbackUrl?: string): Promise<string | null> {
+  const base = () => {
+    const own = `${theme}/${kind}/${appearance}`;
+    return load(has(own) ? own : `${theme}/${kind}/default`, fallbackUrl);
+  };
+  const id = exprFor(exprId, outfitOf(appearance));
+  if (id <= 1) return base();
+  return exprOnly(theme, appearance, kind, id).then(url => url || base());
+}
+
+/** Synchronous form for the letters and the legacy getters: the loaded expression image, or '' while it is not
+ *  (or never will be) available. The first call starts loading; refresh runs once if the image arrives. */
+export function exprArt(theme: string, appearance: string, kind: ExprKind, exprId: number, refresh?: () => void): string {
+  const id = exprFor(exprId, outfitOf(appearance));
+  if (id <= 1) return '';
+  const key = `${theme}/${outfitOf(appearance)}/${kind}/${id}`;
+  const known = exprReady.get(key);
+  if (known !== undefined) return known || '';
+  if (refresh) {
+    let waiters = exprWaiters.get(key);
+    if (!waiters) exprWaiters.set(key, waiters = new Set());
+    waiters.add(refresh);
+  }
+  void exprOnly(theme, appearance, kind, id);
+  return '';
 }
