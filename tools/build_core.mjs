@@ -65,7 +65,10 @@ export async function build({ write = false, version } = {}) {
     .replace("import { ReaderExprCatalog } from 'reader:expr';", () => exprCatalog);
   const legacyLetterView = JSON.stringify(letterViews.legacy).replace(/</g, '\\u003c');
   const completeLetterSource = letterBridge + '\n;' + exprCatalog + '\n;' + letterSource.replace('__READER_LEGACY_LETTER_VIEW__', () => legacyLetterView);
-  const replaceString = '```html\n<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style id="reader-letter-style">' + letterCss + '</style></head><body>' + fill('letter-body.html', letterBody, '$2', '$1') + '<script>' + completeLetterSource + '</script></body></html>\n```';
+  // The expression capture goes into an inert slot, never an attribute: an older updater kept players' one-group
+  // matcher, which hands this rule the whole letter as the first capture. letter.js reads the slot and, when it
+  // holds a letter rather than an id, shows it as the body (the second capture is then only the match position).
+  const replaceString = '```html\n<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style id="reader-letter-style">' + letterCss + '</style></head><body><template id="dream-letter-expr">$1</template>' + fill('letter-body.html', letterBody, '$2', '') + '<script>' + completeLetterSource + '</script></body></html>\n```';
   if (/<\/script/i.test(completeLetterSource)) throw new Error('Letter source contains a script terminator');
   if (replaceString.length > 200000 || /<audio\b|function\s+openDreamLobby\(/i.test(replaceString)) throw new Error('Letter is incompatible with the old updater');
   const rules = [{ id: 'b1c5a3f2-1007-4e0a-9d7e-5a1e0c0d1007', scriptName: '读者对话渲染-脚本版', readerRuntime: {schema: 1, version, kind: 'light-letter'},

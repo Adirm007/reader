@@ -51,7 +51,9 @@
     var runtime=artifacts[0],letter=artifacts[1],regex=JSON.parse(new TextDecoder().decode(letter.bytes));
     if(!samePin(runtime.metadata,letter.metadata)||runtime.metadata.repository!==REPOSITORY||runtime.metadata.version!==plan.selected.version)throw Error('脚本与轻量信件不是同一个固定版本');
     validateLight(regex,runtime.metadata.version);guard();
-    var old=plan.target.regex,next=Object.assign({},old,{id:LIGHT,script_name:regex.scriptName,replace_string:regex.replaceString});
+    // An official letter matcher follows the light letter (DreamReleaseUpdates.letterFind); the player's own stays.
+    var updates=root.DreamReleaseUpdates,matcher=updates&&typeof updates.letterFind==='function'?updates.letterFind(plan.target.regex,regex.findRegex):{};
+    var old=plan.target.regex,next=Object.assign({},old,{id:LIGHT,script_name:regex.scriptName,replace_string:regex.replaceString},matcher);
     var replacement=[];plan.group.list.forEach(function(rule,index){if(index===plan.target.index)replacement.push(next);else if(!managed(rule))replacement.push(rule);});
     var expected=JSON.stringify(plan.snapshot.lists.map(function(group){return {option:group.option,list:JSON.stringify(group.option)===JSON.stringify(plan.target.scope)?replacement:group.list};}));
     async function completed(fresh){

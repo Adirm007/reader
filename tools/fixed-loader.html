@@ -7,6 +7,8 @@
  const prefix=()=> 'https://reader-cache.invalid/fixed/'+PIN.repository+'/'+PIN.version+'/'+PIN.manifestSha256+'/';
  const PLACEHOLDER='<!--DREAM_LETTER-->',EXPR_PLACEHOLDER='<!--DREAM_EXPR-->';
  const $=id=>document.getElementById(id),status=$('dream-loader-status'),retry=$('dream-loader-retry'),plain=$('dream-loader-letter');let busy=false;
+ // 旧版检查更新只换替换文本、保留表情差分以前的单组匹配规则时，第一组是整封信、第二组只是匹配位置（一串数字）：这时从第一组取信。
+ const slots=()=>{const e=$('dream-letter-expr'),raw=e?e.innerHTML:'';return /^\s*\d{0,3}\s*$/.test(raw)?{src:$('dream-letter-src'),expr:raw.replace(/[^0-9]/g,'').slice(0,3)}:{src:e,expr:''};};
  const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
  const openCache=async()=>{try{return window.caches?await caches.open('dream-reader-fixed-v1'):null;}catch(e){return null;}};
  const timed=async url=>{const c=typeof AbortController==='function'?new AbortController():null,t=c?setTimeout(()=>c.abort(),60000):0;try{const r=await fetch(url,{credentials:'omit',redirect:'error',signal:c?c.signal:undefined});if(!r.ok)throw Error('HTTP '+r.status);return await r.arrayBuffer();}finally{clearTimeout(t);}};
@@ -27,7 +29,7 @@
    const cache=await openCache(),manifestBytes=await fixedFile('fixed-release-manifest.json',PIN.manifestSha256,undefined,cache),m=JSON.parse(decode(manifestBytes));
    if(!valid(m))throw Error('固定版本清单无效或版本号不符');
    const values=await Promise.all(['reader.css','reader-body.html','reader.js'].map(async k=>{const f=m.files[k];return decode(await fixedFile(f.path,f.sha256,f.bytes,cache));}));
-   const [css,body,js]=values.map(macros),letter=$('dream-letter-src').innerHTML,expr=(($('dream-letter-expr')||{}).innerHTML||'').replace(/[^0-9]/g,'').slice(0,3);
+   const [css,body,js]=values.map(macros),{src,expr}=slots(),letter=src.innerHTML;
    window.DREAM_READER_FIXED=Object.freeze(Object.assign({},PIN,{bases:BASES,manifest:m}));
    window.DREAM_READER_RELEASE={version:PIN.version,base:BASES[0],fixed:true,sourceCommit:PIN.sourceCommit,manifestSha256:PIN.manifestSha256};
    const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
@@ -35,7 +37,7 @@
    const s=document.createElement('script');s.text=js+'\n//# sourceURL=dream-reader-fixed-'+PIN.version+'.js';document.body.appendChild(s);
   }catch(e){
    status.textContent='信笺暂时没能展开（'+(e&&e.message||e)+'），以下为信件原文：';
-   plain.textContent=$('dream-letter-src').content.textContent.trim();plain.hidden=false;retry.hidden=false;
+   plain.textContent=slots().src.content.textContent.trim();plain.hidden=false;retry.hidden=false;
   }finally{busy=false;}
  }
  const ctxName=k=>{for(const w of [window,window.parent]){try{const c=w&&w.SillyTavern&&w.SillyTavern.getContext&&w.SillyTavern.getContext();if(c&&c[k])return String(c[k]);}catch(e){}}return '';};

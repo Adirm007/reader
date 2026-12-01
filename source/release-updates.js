@@ -5,6 +5,19 @@
   var PROJECTS=[{repository:'Adirm007/reader',label:'读者',id:'cfc0375e-3c5c-4ea1-8b7b-2093c7df0a11'},{repository:'Adirm007/Protelysion',label:'书海',id:'cfc0375e-3c5c-4ea1-8b7b-2093c7df0a12'}];
   var RECEIPT='dream_fixed_update_receipt_v1',MIGRATION_BACKUP='dream_reader_fixed_migration_backup_v1',LIGHT_BACKUP='dream_reader_light_backup_v1';
   var READER_RULES=['cfc0375e-3c5c-4ea1-8b7b-2093c7df0a11','b1c5a3f2-1007-4e0a-9d7e-5a1e0c0d1007','67cdbb11-48d4-4c04-80d3-8300d24935f7'];
+  // Since expression sprites the official letter matcher has two groups (id, letter) and every replacement reads both.
+  // Updaters used to keep the installed matcher, so a one-group official matcher handed the new replacement the match
+  // position as the letter (a bare number). An official matcher, old or new, now follows the release; one the player
+  // wrote stays. ReaderExprCatalog holds the official texts; builds without it keep the matcher as before.
+  function exprCatalog(){return typeof ReaderExprCatalog!=='undefined'?ReaderExprCatalog:root.ReaderExprCatalog;}
+  function letterFind(old,incoming){
+    var E=exprCatalog();
+    if(!E||typeof E.isOfficialFind!=='function'||!old||typeof incoming!=='string'||!incoming||incoming===old.find_regex||!E.isOfficialFind(old.find_regex))return {};
+    return {find_regex:incoming};
+  }
+  // A reader rule an older updater left half-updated: the one-group official matcher with a replacement that reads a
+  // second group.
+  function halfUpdated(rule,E){return READER_RULES.indexOf(rule.id)>=0&&E.isLegacyFind(rule.find_regex)&&String(rule.replace_string||'').indexOf('$'+'2')>=0;}
   // Older builds saved every regex of every scope here and could fill the shared 5 MB browser storage.
   // Keep only the rules an update replaced; anything unreadable is dropped.
   function compactBackups(storage){
@@ -92,15 +105,16 @@
       var group=groups.find(function(g){return JSON.stringify(g.option)===JSON.stringify(installed.scope);});
       var old=group.list[installed.index];
       if(!old||old.id!==installed.regex.id)throw Error('目标正则发生变化，请重新检查');
-      // Keep the user's enabled state, matcher, depth, placement and position. Upgrade only the loader.
-      group.list[installed.index]=Object.assign({},old,{script_name:String(incoming.scriptName||old.script_name),replace_string:incoming.replaceString});group.changed=true;
+      // Keep the user's enabled state, depth, placement, position and own matcher. Upgrade the loader, and with it
+      // an official reader letter matcher (see letterFind).
+      group.list[installed.index]=Object.assign({},old,{script_name:String(incoming.scriptName||old.script_name),replace_string:incoming.replaceString},changes[i].repository==='Adirm007/reader'?letterFind(old,incoming.findRegex):{});group.changed=true;
       expected.push({repository:changes[i].repository,version:downloads[i].metadata.version,id:old.id,scope:group.option,replaceSha256:await client.sha256(new TextEncoder().encode(incoming.replaceString))});
     }
     for(var j=0;j<letters.length;j++){
       var letter=letters[j],letterGroup=groups.find(function(g){return JSON.stringify(g.option)===JSON.stringify(letter.scope);});
       var previous=letterGroup&&letterGroup.list[letter.index];
       if(!previous||previous.id!==letter.id)throw Error('轻量信件发生变化，请重新检查');
-      letterGroup.list[letter.index]=Object.assign({},previous,{script_name:letter.scriptName,replace_string:letter.replaceString});letterGroup.changed=true;
+      letterGroup.list[letter.index]=Object.assign({},previous,{script_name:letter.scriptName,replace_string:letter.replaceString},letterFind(previous,letter.findRegex));letterGroup.changed=true;
       expected.push({repository:letter.repository,version:letter.version,id:letter.id,scope:letter.scope,replaceSha256:await client.sha256(new TextEncoder().encode(letter.replaceString))});
     }
     if(assertCurrent)assertCurrent();
@@ -145,7 +159,29 @@
     var file=await client.download(project.latest),doc=host().window.document,url=URL.createObjectURL(new Blob([file.bytes],{type:'application/json'})),a=doc.createElement('a');
     a.href=url;a.download=(project.repository==='Adirm007/reader'?'reader':'protelysion')+'-fixed.regex.json';doc.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},5000);
   }
-  root.DreamReleaseUpdates=Object.freeze({scan:scan,check:check,apply:apply,receiptStatus:receiptStatus,exportBackup:exportBackup,storeBackup:storeBackup});
+  // The player already accepted the update that left a reader rule half-updated (halfUpdated); its letters showed a
+  // number instead of their text. The controller finishes that update on start: once per page and context, only that
+  // rule's matcher, only when the helper can keep every other setting of the scope. Writing reloads the chat once.
+  async function repairLetterRules(){
+    var E=exprCatalog();
+    if(!E||typeof E.isLegacyFind!=='function'||typeof E.findRegex!=='string'||!root.DreamRegexUpdateGuard)return 0;
+    var snapshot=scan(),w=snapshot.host.window,helper=snapshot.host.helper,seen=w.__readerLetterMatcherRepair||(w.__readerLetterMatcherRepair={});
+    if(seen[snapshot.context])return 0;
+    seen[snapshot.context]=true;
+    if(!helperReady(helper))return 0;
+    var groups=[];
+    snapshot.lists.forEach(function(g){
+      if(!g.list.some(function(rule){return halfUpdated(rule,E);}))return;
+      try{root.DreamRegexUpdateGuard.assertSafe(w,g.option,g.list);}catch(e){return;}
+      groups.push({option:g.option,list:g.list.map(function(rule){return halfUpdated(rule,E)?Object.assign({},rule,{find_regex:E.findRegex}):rule;})});
+    });
+    if(!groups.length||root.__readerControllerAlive===false)return 0;
+    // Start every host call in the same turn, as apply() does: reloading the chat may end this controller.
+    var jobs=groups.map(function(g){try{return Promise.resolve(helper.replaceTavernRegexes(g.list,Object.assign({},g.option)));}catch(e){return Promise.reject(e);}});
+    await Promise.all(jobs);
+    return groups.length;
+  }
+  root.DreamReleaseUpdates=Object.freeze({scan:scan,check:check,apply:apply,receiptStatus:receiptStatus,exportBackup:exportBackup,storeBackup:storeBackup,letterFind:letterFind,repairLetterRules:repairLetterRules});
   root.openDreamReleaseUpdates=function(e,toastFn){
     if(e&&e.stopPropagation)e.stopPropagation();
     var doc=getCustomPersonaHostDocument(),shell=createCustomPersonaLibraryShell(doc,'检查更新','');

@@ -96,13 +96,14 @@ test('every renderer uses the same regex: $1 is the expression slot and $2 the l
   assert.equal(rules[0].findRegex, SPEC_REGEX);
   const letter = rules[0].replaceString;
   assert.ok(letter.length < 200000, 'the old updater still accepts the light letter');
-  assert.equal(letter.split('data-dream-expr="$1"').length, 2, 'one expression slot on the letter root');
+  assert.equal(letter.split('<template id="dream-letter-expr">$1</template>').length, 2, 'one inert expression slot before the letter');
+  assert.equal(letter.split('data-dream-expr="$1"').length, 1, 'no capture inside an attribute: a one-group matcher would put the whole letter there');
   assert.equal(letter.split('<div class="text-body-royal">$2</div>').length, 2, 'one body slot');
   assert.doesNotMatch(letter, /<\/?dream\b/, 'the inserted letter contains no dream tag another regex could pick up');
   assert.ok(letter.includes('var ReaderExprCatalog'), 'the light letter carries the catalog');
   const html = runRule('前文<dream=14>「第二封」</dream>后文<dream>旧信</dream>', { ...rules[0], replaceString: rules[0].replaceString });
-  const roots = [...html.matchAll(/data-dream-expr="([^"]*)"/g)].map(m => m[1]);
-  assert.deepEqual(roots, ['14', ''], 'ids land on each root; an old letter gets an empty id (shown as 1)');
+  const slots = [...html.matchAll(/<template id="dream-letter-expr">([^<]*)<\/template>/g)].map(m => m[1]);
+  assert.deepEqual(slots, ['14', ''], 'ids land in each slot; an old letter gets an empty id (shown as 1)');
   assert.match(html, /<div class="text-body-royal">第二封<\/div>/);
   assert.match(html, /<div class="text-body-royal">旧信<\/div>/);
   assert.ok(html.startsWith('前文') && html.includes('后文'), 'narration between letters is kept');

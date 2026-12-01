@@ -6,6 +6,9 @@
   // Keep the old key: the uploaded 1.2.2 loader's bundled reader restores this selection.
   var LEGACY_CARD_UPDATES=true, LEGACY_SELECTION='dream_reader_core_selected_v1',restoring=null,legacyReplacing=false;
   function message(error){return String(error&&error.message||error);}
+  // An official letter matcher follows the light letter (DreamReleaseUpdates.letterFind). An older controller may run
+  // this file through the letter bridge; without that helper the matcher stays as it was.
+  function letterMatcher(old,incoming){var updates=root.DreamReleaseUpdates;return updates&&typeof updates.letterFind==='function'?updates.letterFind(old,incoming):{};}
   function backupDetail(stored){return stored===false?'；浏览器存储空间不足，旧正则备份未保存（可从发布页重新下载旧版）':'';}
   function liveApi(){var host=root.parent||root,api=host.ReaderCore;return api&&api.isAlive!==false?api:root.__readerHostApi&&root.__readerHostApi.isAlive!==false?root.__readerHostApi:null;}
   function legacyCard(api){return LEGACY_CARD_UPDATES&&api&&!api.scriptOwner&&api.getUpdateOptions&&(api.getUpdateOptions()||{}).hostMode!=='auto-regex'&&typeof api.replaceRuntime==='function';}
@@ -119,7 +122,7 @@
         var artifact=await readArtifact(plan,'reader-letter.json'),regex=JSON.parse(new TextDecoder().decode(artifact.bytes));validateLight(regex,artifact.metadata.version);assertCurrent();
         if(lightSnapshot().fingerprint!==plan.snapshot.fingerprint)throw Error('正则在检查后已变化，请重新检查');
         if(booksea){
-          var jointReceipt,request={version:artifact.metadata.version,regex:regex,metadata:artifact.metadata,release:artifact.release,commit:async function(){assertCurrent();jointReceipt=await root.DreamReleaseUpdates.apply(plan.booksea,[{repository:'Adirm007/reader',version:artifact.metadata.version,scope:plan.snapshot.target.option,index:plan.snapshot.target.index,id:regex.id,scriptName:regex.scriptName,replaceString:regex.replaceString}],assertCurrent);return jointReceipt;}};
+          var jointReceipt,request={version:artifact.metadata.version,regex:regex,metadata:artifact.metadata,release:artifact.release,commit:async function(){assertCurrent();jointReceipt=await root.DreamReleaseUpdates.apply(plan.booksea,[{repository:'Adirm007/reader',version:artifact.metadata.version,scope:plan.snapshot.target.option,index:plan.snapshot.target.index,id:regex.id,scriptName:regex.scriptName,replaceString:regex.replaceString,findRegex:regex.findRegex}],assertCurrent);return jointReceipt;}};
           var batch=hooks().installRegexBatch;if(typeof batch==='function')await batch(request);else await request.commit();
           return {detail:'轻量信件已更新至 v'+artifact.metadata.version+'；书海固定版正则已更新至 v'+plan.booksea.projects[0].latest.version+backupDetail(jointReceipt&&jointReceipt.stored)};
         }
@@ -129,7 +132,7 @@
           var h=helper(), target=plan.snapshot.target, protection=root.DreamRegexUpdateGuard;
           if(!protection||typeof h.replaceTavernRegexes!=='function')throw Error('缺少安全正则替换接口');
           protection.assertSafe(root.parent||root,target.option,target.list);
-          var list=target.list.slice(),old=list[target.index];list[target.index]=Object.assign({},old,{replace_string:regex.replaceString,script_name:regex.scriptName});
+          var list=target.list.slice(),old=list[target.index];list[target.index]=Object.assign({},old,{replace_string:regex.replaceString,script_name:regex.scriptName},letterMatcher(old,regex.findRegex));
           if(root.DreamReleaseUpdates&&root.DreamReleaseUpdates.storeBackup)stored=root.DreamReleaseUpdates.storeBackup(root.parent||root,'dream_reader_light_backup_v1',{scope:target.option,list:[old]});assertCurrent();await h.replaceTavernRegexes(list,target.option);
         }
         return {detail:'轻量正则已更新到 v'+artifact.metadata.version+backupDetail(stored)};
