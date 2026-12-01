@@ -540,3 +540,126 @@ test('three letters in one reply: own avatars, float-reader paging, lobby follow
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('legacy frontend (dream_ui_v4=off) keeps legacy static standing art and avatars across all themes without expression overrides', { skip: !chromium || !existsSync(chrome), timeout: 120000 }, async () => {
+  const { runtime, rules } = await build();
+  const letter = rules[0].replaceString.replace(/^```html\n/, '').replace(/\n```$/, '');
+  const image = await readFile(new URL(uiAssets.files['cafe/avatar/default'].path, root));
+  const exprRequests = [];
+  const makeManifest = (theme, appearance) => ({
+    schema: 1, theme, appearance,
+    standing: Object.fromEntries(Object.entries(ART)),
+    avatar: Object.fromEntries(Object.entries(ART).map(([id, file]) => [id, file.replace('0000aa', '0000bb')])),
+  });
+  const server = createServer(async (request, response) => {
+    const url = new URL(request.url, 'http://reader.test');
+    try {
+      if (url.pathname === '/runtime.js') { response.setHeader('Content-Type', 'text/javascript; charset=utf-8'); return response.end(runtime); }
+      if (url.pathname === '/letter') { response.setHeader('Content-Type', 'text/html; charset=utf-8'); return response.end(letter.replace('$2', url.searchParams.get('text') || '').replace('$1', url.searchParams.get('expr') || '')); }
+      if (url.pathname.startsWith('/expr/')) exprRequests.push(url.pathname);
+      const man = /^\/expr\/assets\/ui\/expr\/(cafe|summer|ink)\/([a-z0-9_]+)\/manifest\.json$/.exec(url.pathname);
+      if (man) { response.setHeader('Content-Type', 'application/json'); return response.end(JSON.stringify(makeManifest(man[1], man[2]))); }
+      const expr = /^\/expr\/assets\/ui\/expr\/(cafe|summer|ink)\/([a-z0-9_]+)\/(standing|avatar)\/(\d{3}_[a-z_]+\.[0-9a-f]{8}\.webp)$/.exec(url.pathname);
+      if (expr) { response.setHeader('Content-Type', 'image/webp'); return response.end(image); }
+      const base = /^\/base\/(assets\/ui\/[a-z0-9_./-]+)$/.exec(url.pathname);
+      if (base && !base[1].includes('..')) { response.setHeader('Content-Type', base[1].endsWith('.woff2') ? 'font/woff2' : 'image/webp'); return response.end(await readFile(new URL(base[1], root))); }
+      if (url.pathname === '/') { response.setHeader('Content-Type', 'text/html; charset=utf-8'); return response.end(fixture); }
+      response.statusCode = 404; response.end();
+    } catch { response.statusCode = 404; response.end(); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ executablePath: chrome, headless: true });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(15000);
+  await page.route('**/*', route => route.request().url().startsWith(origin) || route.request().url().startsWith('data:') ? route.continue()
+    : route.request().resourceType() === 'image' ? route.fulfill({ contentType: 'image/webp', body: image }) : route.abort());
+  const waitFaces = (id, parts) => page.waitForFunction(({ id, parts }) => {
+    const list = [...document.querySelectorAll('.mes[mesid="' + id + '"] iframe')].map(frame => frame.contentDocument?.getElementById('char-face-img')?.getAttribute('src') || '');
+    return list.length === parts.length && list.every((src, i) => src.includes(parts[i]));
+  }, { id, parts });
+  try {
+    await page.goto(origin);
+    await page.evaluate(() => {
+      localStorage.setItem('dream_ui_v4', 'off');
+      __ctx.chatMetadata.variables.dream_appearance = 'western_short';
+    });
+    await page.evaluate(async () => {
+      window.runtimeModule = await import('/runtime.js');
+      runtimeModule.start();
+      await ReaderCore.ready;
+      window.__controller = document.getElementById('reader-core-controller').contentWindow;
+    });
+    const reply = await page.evaluate(() => mountMessage([{ text: '第一封', expr: '2' }, { text: '第二封', expr: '7' }, { text: '第三封', expr: '22' }]));
+    await page.waitForFunction(id => ReaderCore.getLetters(id).length === 3, reply);
+    assert.equal(await page.evaluate(() => ReaderCore.getLatestExpression()), 22);
+
+    const legacyAvatar = await page.evaluate(() => __controller.getAvatarUrl(1));
+    assert.ok(legacyAvatar.includes('img.baibai.cv'), 'legacy avatar comes from the legacy map: ' + legacyAvatar);
+    await waitFaces(reply, [legacyAvatar, legacyAvatar, legacyAvatar]);
+
+    for (const theme of ['cafe', 'summer', 'ink']) {
+      await page.evaluate(theme => { __controller.applyVisualTheme(theme, false); ReaderCore.refresh(); }, theme);
+      const expectedStanding = await page.evaluate(() => __controller.sxArtFor('western_short'));
+      assert.ok(expectedStanding.includes('img.baibai.cv'), `${theme}: legacy standing comes from legacy art map`);
+      assert.equal(await page.evaluate(() => __controller.getStandingArtUrl()), expectedStanding, `${theme}: getStandingArtUrl ignores expressions in legacy frontend`);
+      assert.equal(await page.evaluate(() => __controller.getStandingArtUrl(22)), expectedStanding, `${theme}: getStandingArtUrl(22) stays on legacy static art`);
+      const gacha = await page.evaluate(() => __controller.dreamGachaArt());
+      assert.equal(gacha.figure, expectedStanding, `${theme}: legacy gacha figure uses legacy static art`);
+      assert.equal(gacha.backdrop, legacyAvatar, `${theme}: legacy gacha backdrop uses legacy static avatar`);
+      await page.evaluate(() => ReaderCore.open('persona'));
+      await page.waitForFunction(expected => document.querySelector('#dlb-overlay #dlb-art')?.getAttribute('src') === expected, expectedStanding);
+      assert.equal(await page.locator('#dlb-overlay #u4r').count(), 0, `${theme}: legacy overlay is active`);
+      const currentThumb = await page.evaluate(() => document.querySelector('#dlb-overlay .dlb-app.cur img')?.getAttribute('src') || '');
+      if (currentThumb) assert.equal(currentThumb, expectedStanding, `${theme}: persona big standing matches the selected legacy card`);
+      if (theme === 'cafe') {
+        const topAvatar = await page.evaluate(() => document.querySelector('#dlb-overlay #dlb-avatar')?.getAttribute('src') || '');
+        if (topAvatar) assert.equal(topAvatar, legacyAvatar, 'cafe legacy header avatar stays static');
+      }
+      await page.evaluate(() => ReaderCore.close());
+    }
+
+    // Float reader paging in legacy frontend stays on the legacy avatar.
+    await page.evaluate(() => { __controller.applyVisualTheme('cafe', false); if (ReaderCore.settings().mode !== 'float') __controller.toggleDisplayMode(); });
+    await page.waitForFunction(() => ReaderCore.settings().mode === 'float');
+    await page.evaluate(id => ReaderCore.open({ page: 'letters', messageId: id }), reply);
+    await page.waitForFunction(expected => document.querySelector('#dfo .dream-fp-face')?.getAttribute('src') === expected, legacyAvatar);
+    for (const text of ['第二封', '第三封']) {
+      await page.locator('#dfo .dream-fpa').click();
+      await page.waitForFunction(text => document.querySelector('#dfo .text-body-royal')?.textContent === text, text);
+      assert.equal(await page.evaluate(() => document.querySelector('#dfo .dream-fp-face')?.getAttribute('src')), legacyAvatar, text);
+    }
+    await page.evaluate(() => { ReaderCore.close(); document.querySelector('#dfo .dream-fpx')?.click(); __controller.toggleDisplayMode(); });
+    await page.waitForFunction(() => ReaderCore.settings().mode === 'inline');
+    assert.deepEqual(exprRequests, [], 'legacy frontend never fetches new expression manifests or sprites');
+
+    // Switch to the new frontend: expression sprites load and show; switch back to legacy: cached expression art must not leak into legacy views.
+    await page.evaluate(() => ReaderCore.open('eggs'));
+    await page.locator('#dlb-overlay [data-dlb="egglegacyui"]').click();
+    await page.waitForFunction(() => !!document.querySelector('#dlb-overlay #u4r'));
+    await page.waitForFunction(() => (document.querySelector('#dlb-overlay [data-u4-her]')?.getAttribute('src') || '').includes('/cafe/western_short/standing/022_laugh.'));
+    await waitFaces(reply, ['/avatar/002_smile.', '/avatar/007_shy.', '/avatar/022_laugh.']);
+
+    await page.locator('#dlb-overlay [data-dlb="egglegacyui"]').click();
+    await page.waitForFunction(() => !!document.querySelector('#dlb-overlay') && !document.querySelector('#dlb-overlay #u4r'));
+    const cafeLegacyStanding = await page.evaluate(() => __controller.sxArtFor('western_short'));
+    await page.evaluate(() => ReaderCore.open('persona'));
+    await page.waitForFunction(expected => document.querySelector('#dlb-overlay #dlb-art')?.getAttribute('src') === expected, cafeLegacyStanding);
+    await waitFaces(reply, [legacyAvatar, legacyAvatar, legacyAvatar]);
+
+    // Changing the newest expression while legacy persona view is open still keeps the legacy static standing art.
+    await page.evaluate(id => swipeTo(id, [{ text: '换一个表情', expr: '13' }], 1), reply);
+    await page.waitForFunction(() => ReaderCore.getLatestExpression() === 13);
+    assert.equal(await page.evaluate(() => document.querySelector('#dlb-overlay #dlb-art')?.getAttribute('src')), cafeLegacyStanding);
+    assert.equal(await page.evaluate(() => __controller.getStandingArtUrl()), cafeLegacyStanding);
+    assert.equal(await page.evaluate(() => __controller.getAvatarUrl(13)), legacyAvatar);
+
+    await page.evaluate(() => runtimeModule.stop());
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
