@@ -1,3 +1,11 @@
+# 2026.12.01.2 启用老版前端时固定显示老版无差分立绘与头像
+
+已正式发布 [v2026.12.01.2](https://github.com/Adirm007/reader/releases/tag/v2026.12.01.2)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `4c8dd52b50e55086a074b98f1f68bcc8b15de8da`，分发提交 D 为 `89d248f21c3a75095ce822f4fe36a05ce323dbe5`；固定正则附件 28,990 字节，SHA-256 为 `6d171d23d75e94bb67b554518a863a653ef3bd58457d1286518579b451342344`。
+
+修复启用老版前端（`dream_ui_v4=off` 或新版表现层不可用）且最新楼层存在 `<dream=2..47>` 时，老版大厅、「眼中的她」左侧大立绘、顶栏头像、轻信头像、悬浮读信与命运抽卡被新版 M3 表情差分图覆盖的问题：`source/legacy-reader.js` 的 `dreamExprArt()` 在老版前端下直接返回空串且不拉取差分清单，使 `getStandingArtUrl()` 与 `getAvatarUrl()` 始终回退至老版无差分立绘（`DLB_ART` / `SX_ART` / `JN_ART`）与老版头像（自定义人格头像优先规则不变）；`source/reader-ui-switch.js` 在完整版/外链版切换新老前端时同步刷新信件头像与悬浮读信窗头像。世界书及 `ui/`、`gacha/` 未改动。
+
+常驻模块（1,776,214 字节）、卡托管模块（1,791,784 字节）、轻信 HTML（173,210 字节）、兼容外链与固定版清单构建均通过；发布前定向回归（`tests/expression-sprites.test.mjs`、`tests/legacy-ui.browser.test.mjs`、`tests/release.test.mjs`、`tests/fixed-release.test.mjs`、`tests/letter-matcher.test.mjs`、`tests/runtime.browser.test.mjs`、`tests/envelope.browser.test.mjs`、`tests/gacha.browser.test.mjs`）**43/43 通过，0 失败、0 跳过**（含新增老版前端三主题与新老热切换 Chromium 回归）；未跑全量 `npm test` 里的书海相关用例。
+
 # 2026.12.01.1 兼容旧版单组来信正则并同步更新官方匹配规则
 
 已正式发布 [v2026.12.01.1](https://github.com/Adirm007/reader/releases/tag/v2026.12.01.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `734d30e1dcdae5a40387fffc69a5cbc176a40755`，分发提交 D 为 `19a4c2682f16450873c7c48d21a7784293a64fe2`；固定正则附件 28,990 字节，SHA-256 为 `a7c6531a51d02b0056f710a38d85c7dcbdf7c24628a39d6dfca395043bd285ed`。
