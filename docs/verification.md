@@ -1,3 +1,11 @@
+# 2026.12.01.1 兼容旧版单组来信正则并同步更新官方匹配规则
+
+已正式发布 [v2026.12.01.1](https://github.com/Adirm007/reader/releases/tag/v2026.12.01.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `734d30e1dcdae5a40387fffc69a5cbc176a40755`，分发提交 D 为 `19a4c2682f16450873c7c48d21a7784293a64fe2`；固定正则附件 28,990 字节，SHA-256 为 `a7c6531a51d02b0056f710a38d85c7dcbdf7c24628a39d6dfca395043bd285ed`。
+
+修复旧版「检查更新」升级至表情差分版本时仅替换 `replaceString`、保留旧版单组 `findRegex` 导致来信正文显示匹配位置数字的问题：轻信改用惰性 `<template id="dream-letter-expr">` 承接表情序号，轻信脚本及外链/固定版加载器在识别到第一捕获组为信件正文时自动改从第一组展示正文并按默认 1 号表情渲染；`source/expr-catalog.js` 统一导出新旧官方来信正则与插槽判定，正则更新、轻信更新及首次脚本迁移在命中官方匹配规则（新旧任一版）时同步替换为新版双组正则，保留玩家自定义匹配规则；常驻控制器启动时通过 `DreamReleaseUpdates.repairLetterRules()` 对旧更新器遗留的半更新官方规则执行一次性自动补全（经 `DreamRegexUpdateGuard` 安全校验，每页每上下文只执行一次）。世界书及 `ui/`、`gacha/` 未改动。
+
+常驻模块（1,775,781 字节）、卡托管模块（1,791,351 字节）、轻信 HTML（173,210 字节）、兼容外链与固定版清单构建均通过；发布前定向回归（`tests/letter-matcher.test.mjs`、`tests/expression-sprites.test.mjs`、`tests/fixed-release.test.mjs`、`tests/fixed-publisher.test.mjs`、`tests/fixed-migration.test.mjs`、`tests/update-center.test.mjs`）**51/51 通过，0 失败、0 跳过**（含真实 Chromium 单组容错与多表情信件回归）；全量 `npm test` 本轮因书海窗口浏览器用例停滞未完整跑完。
+
 # 2026.11.30.1 全量表情差分体系（36 套 × 47 表情）、精简表情提示词与 M3 基准立绘头像
 
 已正式发布 [v2026.11.30.1](https://github.com/Adirm007/reader/releases/tag/v2026.11.30.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `c48d759356a0d77168a6fb3bdf01280ff7e147a2`，分发提交 D 为 `6d01533afba5f402c55306f673bbf2bcc65b8a01`；固定正则附件 28,689 字节，SHA-256 为 `5acfdaa294d183143f1a5020cf34ab846f6332d44210587812132efc12753fe3`。
