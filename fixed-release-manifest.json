@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "dream-reader-render-fixed",
-  "version": "2026.12.01.2",
+  "version": "2026.12.03.1",
   "license": "LICENSE",
   "files": {
     "reader.css": {
@@ -22,12 +22,12 @@
     "reader-runtime.js": {
       "path": "dist/reader-runtime.js",
       "bytes": 1776214,
-      "sha256": "cdb674d4af529ba97bf8184772bdf678df93243cb204b6a3ead2602493e24222"
+      "sha256": "f98e8fca76a76ac7c5b6f28483319fa39c5a9c5ec785eb88dcea63047cca5aca"
     },
     "reader-letter.json": {
       "path": "regex/读者对话渲染-脚本版.json",
       "bytes": 177541,
-      "sha256": "ad4e61e2470f8c7b53e9a3f5915b05775ff606009cc41cd50d640ed1f6d9ba9b"
+      "sha256": "a4d10a132c5a91f75ecf5b5d781a56d428491db35a7e0939a74792acda3d5c72"
     }
   },
   "installMode": "script",
@@ -1524,13 +1524,13 @@
     },
     "worldbook/manifest.json": {
       "path": "worldbook/manifest.json",
-      "bytes": 4535,
-      "sha256": "c4cb28af90d2f29fe8a3fca52ccdc51439bf2449ea0e36e44139ec91cb124dd4"
+      "bytes": 4750,
+      "sha256": "de1000ef0209c052e3614d7bbc3a51b182bbe04feb5f03654b97a97dbf3aa5cc"
     },
     "worldbook/notes.txt": {
       "path": "worldbook/notes.txt",
-      "bytes": 3045,
-      "sha256": "48a89b754a3f57cc2a7fed7a09c38a6cdb1396a11dd99766964cd62758854fb4"
+      "bytes": 3257,
+      "sha256": "0cade98e6f35bee7790896f66ccd6513395f11b41a07a8c59982d3452c19a2a3"
     },
     "worldbook/README.md": {
       "path": "worldbook/README.md",
@@ -1539,8 +1539,8 @@
     },
     "worldbook/读者核心本体.txt": {
       "path": "worldbook/读者核心本体.txt",
-      "bytes": 344080,
-      "sha256": "5bfdaa68cff2f7bda38ea225d3d90f2e70f666e2c860fbb9d79e3892ba5fff86"
+      "bytes": 343303,
+      "sha256": "6a90b6c6a4ee0b5900824a9f690215dfcf92c7d70a4f185d62295f8235e079c9"
     },
     "vendor/reader-art/cafe-default.bac5af7884aa.png": {
       "path": "vendor/reader-art/cafe-default.bac5af7884aa.png",

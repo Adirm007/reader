@@ -23,7 +23,7 @@ const C = vm.runInNewContext(catalogSource + '\nReaderExprCatalog;');
 const SPEC_REGEX = '/<dream(?:\\s*=\\s*(\\d{1,3}))?\\s*>「?((?:[^<]|<(?!\\/?dream\\b))*?)」?(?:<\\/dream>|<dream>)/gi';
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const ALL_IDS = range(1, 47);
-const ADULT = ['western_short', 'black_knit', 'white_mohair', 'cold_look', 'jacket_work'];
+const TALL = ['western_short', 'black_knit', 'white_mohair', 'cold_look', 'jacket_work'];
 const IDS = ['default', 'classic', 'victoria1', 'western_short', 'black_knit', 'knit_linen', 'white_mohair', 'dino_pajama', 'cold_look', 'white_hoodie', 'jacket_work', 'nailong_pajama'];
 
 // SillyTavern's regex engine: /body/flags, then "$n" becomes that capture or '' when it did not participate.
@@ -150,8 +150,8 @@ function letterIds(prompt) { return [...prompt.matchAll(/<dream=(\d+)>/g)].map(m
 test('all personas and black-author stages share the unified 1–47 expression table, and every example uses it', async () => {
   const blackTarget = { 同伴: makeRelation({ favor: 80, hp: 5 }) };
   const cases = [
-    ['reader / girl look', { persona: 'reader' }, ALL_IDS],
-    ['reader / grown-up look', { persona: 'reader', appearance: 'white_mohair' }, ALL_IDS],
+    ['reader / petite look', { persona: 'reader' }, ALL_IDS],
+    ['reader / tall voluptuous look', { persona: 'reader', appearance: 'white_mohair' }, ALL_IDS],
     ['shoujo', { persona: 'shoujo', appearance: 'classic' }, ALL_IDS],
     ['genki', { persona: 'genki', appearance: 'jacket_work' }, ALL_IDS],
     ['weirdo', { persona: 'weirdo' }, ALL_IDS],
@@ -188,9 +188,9 @@ test('the numbered format waits for a renderer that understands it', async () =>
   assert.equal(exprTable(cafe), null);
 });
 
-test('all 36 outfits: five 18-year-old big-sister looks, seven 13–15 girls, own hairstyles, the real nailong frog', async () => {
+test('all 36 outfits: body-type descriptions only (five tall voluptuous, seven petite slender), no age wording, own hairstyles, the real nailong frog', async () => {
   const book = await read('worldbook/读者核心本体.txt');
-  assert.match(book, /^<%_ \/\* DREAM_WORLDBOOK reader-core v2026\.11\.30\.1 \*\/ _%>/);
+  assert.match(book, /^<%_ \/\* DREAM_WORLDBOOK reader-core v2026\.12\.03\.1 \*\/ _%>/);
   const outfits = JSON.parse(book.replace(/\r\n/g, '\n').match(/let _dream_theme_outfits = (\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(outfits), ['cafe', 'summer', 'ink']);
   for (const [theme, table] of Object.entries(outfits)) {
@@ -198,10 +198,11 @@ test('all 36 outfits: five 18-year-old big-sister looks, seven 13–15 girls, ow
     for (const [id, text] of Object.entries(table)) {
       const where = theme + '/' + id;
       assert.ok(text.includes('银灰') && text.includes('遮住耳朵') && text.includes('带高光的清透琉璃紫瞳'), where);
-      if (ADULT.includes(id)) {
-        assert.match(text, /十八岁左右、高挑修长、上围(?:极为)?丰满/, where);
-        assert.doesNotMatch(text, /少女|娇小|成熟|熟女|少妇|熟妇|御姐|风韵|1[3-5]岁/, where);
-      } else assert.ok(text.endsWith('十三到十五岁的娇小少女'), where);
+      assert.doesNotMatch(text, /岁|年龄|年纪|少女|大姐姐|青春|成熟|熟女|少妇|熟妇|御姐|风韵|幼|童/, where);
+      if (TALL.includes(id)) {
+        assert.match(text, /身材高挑修长、上围(?:极为)?丰满/, where);
+        assert.doesNotMatch(text, /娇小/, where);
+      } else assert.ok(text.endsWith('身材娇小纤细'), where);
     }
     assert.match(table.default, /及肩短发/, theme);
     assert.match(table.victoria1, /低马尾/, theme);
@@ -229,8 +230,8 @@ test('all 36 outfits: five 18-year-old big-sister looks, seven 13–15 girls, ow
     }
   }
   const manifest = JSON.parse(await read('worldbook/manifest.json'));
-  assert.equal(manifest.entries[0].version, '2026.11.30.1');
-  assert.match(manifest.notes, /^v2026\.11\.30\.1/);
+  assert.equal(manifest.entries[0].version, '2026.12.03.1');
+  assert.match(manifest.notes, /^v2026\.12\.03\.1/);
 });
 
 test('the hidden profile has no separate black-author expression lists and keeps updated appearance names', async () => {

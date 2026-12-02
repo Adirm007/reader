@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "dream-reader-render",
-  "version": "2026.12.01.2",
+  "version": "2026.12.03.1",
   "license": "LICENSE",
   "files": {
     "reader.css": {
@@ -22,12 +22,12 @@
     "reader-runtime.js": {
       "path": "dist/reader-runtime.js",
       "bytes": 1776214,
-      "sha256": "cdb674d4af529ba97bf8184772bdf678df93243cb204b6a3ead2602493e24222"
+      "sha256": "f98e8fca76a76ac7c5b6f28483319fa39c5a9c5ec785eb88dcea63047cca5aca"
     },
     "reader-letter.json": {
       "path": "regex/读者对话渲染-脚本版.json",
       "bytes": 177541,
-      "sha256": "ad4e61e2470f8c7b53e9a3f5915b05775ff606009cc41cd50d640ed1f6d9ba9b"
+      "sha256": "a4d10a132c5a91f75ecf5b5d781a56d428491db35a7e0939a74792acda3d5c72"
     }
   }
 }
