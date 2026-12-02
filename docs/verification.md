@@ -1,3 +1,11 @@
+# 2026.12.03.1 移除全部 36 套形象年龄化描述改为纯身材表述
+
+已正式发布 [v2026.12.03.1](https://github.com/Adirm007/reader/releases/tag/v2026.12.03.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单（`a8e6cf982a6280f61643a95875b05e16d891b1bc`）已完成。源提交 C 为 `490933d0ad85af5cf8fdb716579b201ec076e381`，分发提交 D 为 `13647280bbf3e6d9410fd0b696b62701000b9f40`；固定正则附件 28,990 字节，SHA-256 为 `182a2df768ebce9063f22deb25e8f89bb8faa41b59c2b4d0a43682b338f87510`。
+
+调整 `worldbook/读者核心本体.txt` 中三主题共 36 套形象描述（主形象与 IF 共用）：移除所有年龄数字与年龄段称谓（如「十三到十五岁的娇小少女」「十八岁左右……青春大姐姐」），统一仅以身材特征替代（7 套改为「身材娇小纤细」，5 套改为「身材高挑修长、上围（极为）丰满、腰身/腰腹纤细」，保留原有气质词）；同步更新 `worldbook/notes.txt`、`worldbook/manifest.json`（世界书版本升至 `v2026.12.03.1`）与 `tests/expression-sprites.test.mjs`（新增全量禁止年龄化词断言）。前端 `ui/`、`source/` 与 `gacha/` 代码未改动。
+
+常驻模块（1,776,214 字节）、卡托管模块（1,791,784 字节）、轻信 HTML（173,210 字节）、世界书清单、兼容外链与固定版清单构建均通过；改动后全量 `npm test` **383/383 通过，0 失败、0 跳过**；构建 `2026.12.03.1` 发行产物后定向回归（`tests/expression-sprites.test.mjs`、`tests/reader-core.test.mjs`、`tests/release.test.mjs`、`tests/fixed-release.test.mjs`、`tests/fixed-publisher.test.mjs`、`tests/worldbook-updates.test.mjs`、`tests/update-center.test.mjs`）**103/103 通过，0 失败、0 跳过**。
+
 # 2026.12.01.2 启用老版前端时固定显示老版无差分立绘与头像
 
 已正式发布 [v2026.12.01.2](https://github.com/Adirm007/reader/releases/tag/v2026.12.01.2)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单已完成。源提交 C 为 `4c8dd52b50e55086a074b98f1f68bcc8b15de8da`，分发提交 D 为 `89d248f21c3a75095ce822f4fe36a05ce323dbe5`；固定正则附件 28,990 字节，SHA-256 为 `6d171d23d75e94bb67b554518a863a653ef3bd58457d1286518579b451342344`。
