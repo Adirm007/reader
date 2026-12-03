@@ -190,7 +190,7 @@ test('the numbered format waits for a renderer that understands it', async () =>
 
 test('all 36 outfits: body-type descriptions only (five tall voluptuous, seven petite slender), no age wording, own hairstyles, the real nailong frog', async () => {
   const book = await read('worldbook/读者核心本体.txt');
-  assert.match(book, /^<%_ \/\* DREAM_WORLDBOOK reader-core v2026\.12\.03\.1 \*\/ _%>/);
+  assert.match(book, /^<%_ \/\* DREAM_WORLDBOOK reader-core v2026\.12\.03\.2 \*\/ _%>/);
   const outfits = JSON.parse(book.replace(/\r\n/g, '\n').match(/let _dream_theme_outfits = (\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(outfits), ['cafe', 'summer', 'ink']);
   for (const [theme, table] of Object.entries(outfits)) {
@@ -230,8 +230,8 @@ test('all 36 outfits: body-type descriptions only (five tall voluptuous, seven p
     }
   }
   const manifest = JSON.parse(await read('worldbook/manifest.json'));
-  assert.equal(manifest.entries[0].version, '2026.12.03.1');
-  assert.match(manifest.notes, /^v2026\.12\.03\.1/);
+  assert.equal(manifest.entries[0].version, '2026.12.03.2');
+  assert.match(manifest.notes, /^v2026\.12\.03\.2/);
 });
 
 test('the hidden profile has no separate black-author expression lists and keeps updated appearance names', async () => {

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "dream-reader-render-fixed",
-  "version": "2026.12.03.1",
+  "version": "2026.12.03.2",
   "license": "LICENSE",
   "files": {
     "reader.css": {
@@ -15,19 +15,19 @@
       "sha256": "9b0d54a457915633a9edcf3265e5065b464a832d8140940d8bee123a5c41e16b"
     },
     "reader.js": {
-      "path": "dist/reader.1e8ac95de6be.js",
-      "bytes": 1463607,
-      "sha256": "1e8ac95de6be1b95caf4586894549f537c478094042b4d7f18d3874d72ca8246"
+      "path": "dist/reader.cbe121585fea.js",
+      "bytes": 1465704,
+      "sha256": "cbe121585fea35097fa84e26071da987fad18b07e9f6ca0cbcade5268290d9f3"
     },
     "reader-runtime.js": {
       "path": "dist/reader-runtime.js",
-      "bytes": 1776214,
-      "sha256": "f98e8fca76a76ac7c5b6f28483319fa39c5a9c5ec785eb88dcea63047cca5aca"
+      "bytes": 1778335,
+      "sha256": "71afb270c323111bcf04b9ca30692693bf992b79b83730389ce41d44b615347f"
     },
     "reader-letter.json": {
       "path": "regex/读者对话渲染-脚本版.json",
       "bytes": 177541,
-      "sha256": "a4d10a132c5a91f75ecf5b5d781a56d428491db35a7e0939a74792acda3d5c72"
+      "sha256": "9f0c0885091934f7db1a8a5f9bef844ee7bf4923b122b59a5146bc32c333ceac"
     }
   },
   "installMode": "script",
@@ -1524,13 +1524,13 @@
     },
     "worldbook/manifest.json": {
       "path": "worldbook/manifest.json",
-      "bytes": 4750,
-      "sha256": "de1000ef0209c052e3614d7bbc3a51b182bbe04feb5f03654b97a97dbf3aa5cc"
+      "bytes": 5298,
+      "sha256": "8d025b37752033e1b300f94d2a710b18eb9bf16c6192bbe5ec9269eeb403f06a"
     },
     "worldbook/notes.txt": {
       "path": "worldbook/notes.txt",
-      "bytes": 3257,
-      "sha256": "0cade98e6f35bee7790896f66ccd6513395f11b41a07a8c59982d3452c19a2a3"
+      "bytes": 3802,
+      "sha256": "12375045e372f5a9d5fcc0011f5bc9d8b37a0a7cba21ef1dabaf5f27ef78b8e9"
     },
     "worldbook/README.md": {
       "path": "worldbook/README.md",
@@ -1539,8 +1539,8 @@
     },
     "worldbook/读者核心本体.txt": {
       "path": "worldbook/读者核心本体.txt",
-      "bytes": 343303,
-      "sha256": "6a90b6c6a4ee0b5900824a9f690215dfcf92c7d70a4f185d62295f8235e079c9"
+      "bytes": 346328,
+      "sha256": "b3914aea7552947e40ad4bae0974e24ab7331d021fe5124c976ac51093fd9805"
     },
     "vendor/reader-art/cafe-default.bac5af7884aa.png": {
       "path": "vendor/reader-art/cafe-default.bac5af7884aa.png",
