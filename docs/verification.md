@@ -1,3 +1,11 @@
+# 2026.12.03.2 接入 Reader-II 新单人格黑幕共存桥与 API 引导
+
+已正式发布 [v2026.12.03.2](https://github.com/Adirm007/reader/releases/tag/v2026.12.03.2)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单（`d9304dff1176882f105f22a5e1df912d5ec778de`）已完成。源提交 C 为 `454b1ac9eea87fe4368e3569827832d4dd29ea4f`，分发提交 D 为 `3cc2549a4f4c4e92c9444103a64b60983c32c727`；固定正则附件 28,990 字节，SHA-256 为 `18b8b6bc3875a38f7377b1b5acef1fb5a7aefa58d408a8dae09faf93c3a111ac`。
+
+`worldbook/读者核心本体.txt`（世界书版本升至 `v2026.12.03.2`）新增只读桥检测（`globalThis.__ReaderIIKuromaku`）：同时安装 Reader-II 并选择黑幕人格时，由本条目在原位渲染新单人格黑幕（「温柔的少女」/「黑幕」四阶段定义、人设、书信风格、范例、复活机制与 IF 解耦）并写入全部原版宿主宏（保留多核心隔离 `_dream_is_primary_core`，顺手移除旧档残留的「少女的祝福」）；未安装 Reader-II 或桥不可用时退回原三人格黑幕逻辑，单开读者零变化。`source/legacy-reader.js` 保留原版三步黑幕确认弹窗原文，检测到 Reader-II 后在切入黑幕完成时追加第 4 步后台行为包 API 配置引导。同步更新 `worldbook/notes.txt`、`worldbook/manifest.json`、`tests/expression-sprites.test.mjs` 并新增 `tests/reader-ii-kuromaku.test.mjs`。
+
+常驻模块（1,778,335 字节）、卡托管模块（1,793,905 字节）、轻信 HTML（173,210 字节）、世界书清单、兼容外链与固定版清单构建均通过；构建 `2026.12.03.2` 发行产物后定向回归（`tests/reader-ii-kuromaku.test.mjs`、`tests/release.test.mjs`、`tests/fixed-release.test.mjs`、`tests/fixed-publisher.test.mjs`、`tests/worldbook-updates.test.mjs`、`tests/update-center.test.mjs`、`tests/reader-core.test.mjs`、`tests/expression-sprites.test.mjs`）**109/109 通过，0 失败、0 跳过**；未在真实酒馆中经 ST-Prompt-Template 实机验证。
+
 # 2026.12.03.1 移除全部 36 套形象年龄化描述改为纯身材表述
 
 已正式发布 [v2026.12.03.1](https://github.com/Adirm007/reader/releases/tag/v2026.12.03.1)，GitHub 确认 `immutable=true`、`draft=false`，发布证明与 `fixed-updates` 更新清单（`a8e6cf982a6280f61643a95875b05e16d891b1bc`）已完成。源提交 C 为 `490933d0ad85af5cf8fdb716579b201ec076e381`，分发提交 D 为 `13647280bbf3e6d9410fd0b696b62701000b9f40`；固定正则附件 28,990 字节，SHA-256 为 `182a2df768ebce9063f22deb25e8f89bb8faa41b59c2b4d0a43682b338f87510`。
